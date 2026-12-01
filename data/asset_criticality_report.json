@@ -1,0 +1,33 @@
+{
+    "network_name": "CyberDT-Lab",
+    "assets": [
+        {
+            "asset_id": "db-01",
+            "asset_type": "database",
+            "criticality_score": 87.5,
+            "criticality_level": "Critical",
+            "factors": {
+                "type_score": 95,
+                "service_score": 90.0,
+                "dependency_score": 60,
+                "dependency_count": 1,
+                "declared_criticality": "critical",
+                "declared_score": 100
+            }
+        },
+        {
+            "asset_id": "web-01",
+            "asset_type": "web_server",
+            "criticality_score": 74.5,
+            "criticality_level": "High",
+            "factors": {
+                "type_score": 80,
+                "service_score": 75.0,
+                "dependency_score": 60,
+                "dependency_count": 1,
+                "declared_criticality": "high",
+                "declared_score": 75
+            }
+        }
+    ]
+}
