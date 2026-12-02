@@ -1,0 +1,64 @@
+{
+    "network_name": "CyberDT-Lab",
+    "vulnerabilities": [
+        {
+            "device": "web-01",
+            "service": "https",
+            "port": 443,
+            "vulnerability": "CVE-2021-41773",
+            "cvss": 7.5,
+            "description": "Path traversal in Apache HTTP Server 2.4.49",
+            "severity": "HIGH"
+        }
+    ],
+    "services": [
+        {
+            "device": "fw-01",
+            "service": "https",
+            "port": 443,
+            "protocol": "TCP",
+            "criticality": "high",
+            "finding": "ACTIVE_SERVICE"
+        },
+        {
+            "device": "web-01",
+            "service": "https",
+            "port": 443,
+            "protocol": "TCP",
+            "criticality": "high",
+            "finding": "ACTIVE_SERVICE"
+        },
+        {
+            "device": "web-01",
+            "service": "ssh",
+            "port": 22,
+            "protocol": "TCP",
+            "criticality": "high",
+            "finding": "ACTIVE_SERVICE"
+        },
+        {
+            "device": "app-01",
+            "service": "http",
+            "port": 8080,
+            "protocol": "TCP",
+            "criticality": "medium",
+            "finding": "ACTIVE_SERVICE"
+        },
+        {
+            "device": "db-01",
+            "service": "mysql",
+            "port": 3306,
+            "protocol": "TCP",
+            "criticality": "critical",
+            "finding": "ACTIVE_SERVICE"
+        }
+    ],
+    "critical_assets": [
+        {
+            "device": "db-01",
+            "finding": "CRITICAL_ASSET",
+            "severity": "HIGH",
+            "recommendation": "Review access restrictions and network segmentation"
+        }
+    ]
+}

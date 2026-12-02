@@ -1,0 +1,56 @@
+{
+    "network_name": "CyberDT-Lab",
+    "summary": {
+        "total_connections": 5,
+        "allowed": 3,
+        "denied": 2,
+        "invalid": 0
+    },
+    "results": [
+        {
+            "source": "fw-01",
+            "target": "web-01",
+            "port": 443,
+            "protocol": "TCP",
+            "status": "ALLOW",
+            "matched_rule": "FW-001",
+            "reason": "Matched firewall rule"
+        },
+        {
+            "source": "web-01",
+            "target": "db-01",
+            "port": 3306,
+            "protocol": "TCP",
+            "status": "DENY",
+            "matched_rule": "FW-003",
+            "reason": "Matched firewall rule"
+        },
+        {
+            "source": "web-01",
+            "target": "app-01",
+            "port": 8080,
+            "protocol": "TCP",
+            "status": "ALLOW",
+            "matched_rule": "FW-002",
+            "reason": "Matched firewall rule"
+        },
+        {
+            "source": "app-01",
+            "target": "db-01",
+            "port": 3306,
+            "protocol": "TCP",
+            "status": "ALLOW",
+            "matched_rule": "FW-004",
+            "reason": "Matched firewall rule"
+        },
+        {
+            "source": "ws-01",
+            "target": "web-01",
+            "port": 22,
+            "protocol": "TCP",
+            "status": "DENY",
+            "matched_rule": "FW-005",
+            "reason": "Matched firewall rule"
+        }
+    ]
+}

@@ -1,6 +1,8 @@
+
 {
   "$schema": "./schema/network.schema.json",
   "network_name": "CyberDT-Lab",
+  
   "devices": [
     {
       "id": "fw-01",
@@ -78,6 +80,7 @@
       "services": []
     }
   ],
+
   "connections": [
     {
       "source": "fw-01",
@@ -109,5 +112,55 @@
       "port": 22,
       "protocol": "TCP"
     }
-  ]
+  ],
+
+  "firewall_rules": [
+    {
+      "id": "FW-001",
+      "source": "fw-01",
+      "destination": "web-01",
+      "port": 443,
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "priority": 1
+    },
+    {
+      "id": "FW-002",
+      "source": "web-01",
+      "destination": "app-01",
+      "port": 8080,
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "priority": 2
+    },
+    {
+      "id": "FW-003",
+      "source": "web-01",
+      "destination": "db-01",
+      "port": 3306,
+      "protocol": "TCP",
+      "action": "DENY",
+      "priority": 3
+    },
+    {
+      "id": "FW-004",
+      "source": "app-01",
+      "destination": "db-01",
+      "port": 3306,
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "priority": 4
+    },
+    {
+      "id": "FW-005",
+      "source": "ws-01",
+      "destination": "web-01",
+      "port": 22,
+      "protocol": "TCP",
+      "action": "DENY",
+      "priority": 5
+    }
+  ],
+
+  "firewall_default_policy": "DENY"
 }

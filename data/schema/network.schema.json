@@ -20,6 +20,14 @@
     "connections": {
       "type": "array",
       "items": { "$ref": "#/$defs/connection" }
+    },
+    "firewall_default_policy": {
+      "type": "string",
+      "enum": ["ALLOW", "DENY"]
+    },
+    "firewall_rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/firewall_rule" }
     }
   },
   "$defs": {
@@ -125,6 +133,52 @@
         "port": { "$ref": "#/$defs/port" },
         "protocol": { "$ref": "#/$defs/protocol" }
       }
+    },
+    "firewall_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "destination",
+        "port",
+        "protocol",
+        "action",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "oneOf": [
+            { "$ref": "#/$defs/port" },
+            { "const": "any" }
+          ]
+        },
+        "protocol": {
+          "type": "string",
+          "enum": ["TCP", "UDP", "ANY"]
+        },
+        "action": {
+          "type": "string",
+          "enum": ["ALLOW", "DENY"]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   }
 }
+
