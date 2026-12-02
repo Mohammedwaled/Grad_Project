@@ -1,0 +1,3 @@
+run_id,scenario,label,technique_id,tactic_id,source,target,path,vulnerability,success,reason,privilege_level,started_at,ended_at,seed,in_lab
+web_exploitation-external-attacker-web-01-T1190-s42,web_exploitation,attack,T1190,TA0001,external-attacker,web-01,external-attacker>fw-01>web-01,CVE-2021-41773,True,exploited,user,2026-12-02T02:04:21.514000+00:00,2026-12-02T02:04:24.983000+00:00,42,False
+benign_traffic-n200-d60-s42,benign_traffic,benign,,,multiple,multiple,,,True,normal_activity,none,2026-12-02T02:04:33.598420+00:00,2026-12-02T03:04:28.956480+00:00,42,

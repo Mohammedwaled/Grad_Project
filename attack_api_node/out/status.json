@@ -1,0 +1,1 @@
+{"loaded":true,"source":"taxii","domain":"enterprise","fetched_at":1795801112,"built_at":1795801112,"counts":{"tactics":15,"techniques":227,"subtechniques":479,"groups":178,"software":842,"mitigations":44},"unmapped_tactics":[],"sync":{"state":"idle","last_error":null},"taxii_url":"https://attack-taxii.mitre.org/api/v21/","sync_source":"auto"}

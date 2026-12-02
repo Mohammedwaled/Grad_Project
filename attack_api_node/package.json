@@ -1,0 +1,16 @@
+{
+  "name": "attack-taxii-api",
+  "version": "1.0.0",
+  "description": "MITRE ATT&CK via TAXII 2.1 for the Cyber Digital Twin / Scenario Engine",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

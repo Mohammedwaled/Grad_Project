@@ -1,0 +1,30 @@
+{
+  "_note": "Convention-based mapping ATT&CK tactic -> Lockheed Martin Cyber Kill Chain stage. NOT an official MITRE mapping. Edit freely to match the team's agreed definition.",
+  "order": [
+    "Reconnaissance",
+    "Weaponization",
+    "Delivery",
+    "Exploitation",
+    "Installation",
+    "Command & Control",
+    "Actions on Objectives"
+  ],
+  "tactic_to_stage": {
+    "reconnaissance": "Reconnaissance",
+    "resource-development": "Weaponization",
+    "initial-access": "Delivery",
+    "execution": "Exploitation",
+    "persistence": "Installation",
+    "privilege-escalation": "Exploitation",
+    "defense-evasion": "Installation",
+    "credential-access": "Exploitation",
+    "discovery": "Actions on Objectives",
+    "lateral-movement": "Actions on Objectives",
+    "collection": "Actions on Objectives",
+    "command-and-control": "Command & Control",
+    "exfiltration": "Actions on Objectives",
+    "impact": "Actions on Objectives",
+    "stealth": "Installation",
+    "defense-impairment": "Installation"
+  }
+}

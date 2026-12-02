@@ -9,8 +9,9 @@ sys.path.insert(0, str(SRC_DIR))
 sys.path.insert(0, str(SRC_DIR / "attacks"))
 
 from build_twin import build_twin  # noqa: E402
+from log_schema import EVENT_FIELDS  # noqa: E402
 from port_scan import (  # noqa: E402
-    MITRE_INFO,
+    load_mitre_info,
     run_port_scan_scenario,
     scan_ports,
     write_scan_log,
@@ -77,8 +78,9 @@ class PortScanTests(unittest.TestCase):
 
     def test_mitre_mapping_is_attached(self):
         record, _ = run_port_scan_scenario(self.twin, "attacker", "db-01", seed=1)
-        self.assertEqual(record["technique_id"], MITRE_INFO["technique_id"])
-        self.assertEqual(record["tactic"], "Discovery")
+        info = load_mitre_info("T1046")
+        self.assertEqual(record["technique_id"], info["technique_id"])
+        self.assertEqual(record["tactic"], "discovery")
 
     def test_csv_log_written_correctly(self):
         record, results = run_port_scan_scenario(
@@ -93,6 +95,37 @@ class PortScanTests(unittest.TestCase):
             self.assertEqual(rows[0]["technique_id"], "T1046")
             ports_in_file = {int(r["port"]) for r in rows}
             self.assertEqual(ports_in_file, {22, 443, 3389})
+
+    def test_log_uses_unified_columns_and_run_id(self):
+        record, results = run_port_scan_scenario(
+            self.twin, "attacker", "web-01", ports=[22, 443, 3389], seed=1
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "log.csv"
+            write_scan_log(out, record, results)
+            with open(out, newline="", encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                rows = list(reader)
+            self.assertEqual(reader.fieldnames, EVENT_FIELDS)
+            self.assertEqual({r["run_id"] for r in rows}, {record["run_id"]})
+            self.assertEqual(rows[0]["source"], "attacker")
+            self.assertEqual(rows[0]["label"], "attack")
+            # كل بورت ليه توقيت خاص بيه، ومرتبين
+            stamps = [r["timestamp"] for r in rows]
+            self.assertEqual(len(set(stamps)), 3)
+            self.assertEqual(stamps, sorted(stamps))
+
+    def test_rerun_replaces_rows_instead_of_duplicating(self):
+        record, results = run_port_scan_scenario(
+            self.twin, "attacker", "web-01", ports=[22, 443], seed=1
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "log.csv"
+            write_scan_log(out, record, results)
+            write_scan_log(out, record, results)
+            with open(out, newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 2)
 
 
 if __name__ == "__main__":

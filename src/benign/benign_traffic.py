@@ -1,5 +1,4 @@
 import argparse
-import csv
 import json
 import random
 import sys
@@ -8,6 +7,13 @@ from pathlib import Path
 
 # الملف المتوقع مكانه: <المشروع>/src/benign/benign_traffic.py
 PROJECT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_DIR / "src"))
+from log_schema import (  # noqa: E402
+    DEFAULT_GROUND_TRUTH,
+    make_run_id,
+    write_events,
+    write_ground_truth,
+)
 
 # نفس ملف الشبكة اللي الـ Digital Twin بيتبني منه
 DEFAULT_NETWORK = PROJECT_DIR / "data" / "network.json"
@@ -29,12 +35,6 @@ DEFAULT_PROFILE = ((5, 50), (200, 4000))
 # أوزان الاختيار: ترافيك العملاء أكتر من ترافيك الخدمات مع بعض
 WEIGHT_CLIENT_FLOW = 3
 WEIGHT_SERVICE_FLOW = 2
-
-# نفس أعمدة port_scan_log.csv، لكن "source" بدل "attacker" + عمود label
-# أعمدة MITRE فاضية دايمًا: الترافيك الطبيعي مش تكنيك هجوم، فمفيش صف ليه في الكاتالوج
-FIELDNAMES = ["timestamp", "scenario", "label", "source", "target",
-              "tactic_id", "tactic", "technique_id", "technique", "kill_chain_stage",
-              "protocol", "port", "service", "state", "latency_ms", "bytes"]
 
 
 def load_network(path):
@@ -103,7 +103,7 @@ def build_flows(network):
     return flows
 
 
-def generate_events(flows, count, start, duration_minutes, seed=None):
+def generate_events(flows, count, start, duration_minutes, seed=None, run_id=""):
     """يولّد أحداث ترافيك طبيعي بتوقيت مختلف لكل حدث. نفس seed يديك نفس النتيجة."""
     rng = random.Random(seed)
     span = duration_minutes * 60
@@ -115,32 +115,28 @@ def generate_events(flows, count, start, duration_minutes, seed=None):
         flow = rng.choices(flows, weights=weights, k=1)[0]
         (lat_lo, lat_hi), (b_lo, b_hi) = PROFILES.get(flow["service"], DEFAULT_PROFILE)
         events.append({
+            "run_id": run_id,
             "timestamp": (start + timedelta(seconds=offset)).isoformat(),
             "scenario": "benign_traffic",
             "label": "benign",
             "source": rng.choice(flow["sources"]),
             "target": flow["target"],
-            "tactic_id": "",
-            "tactic": "",
-            "technique_id": "",
-            "technique": "",
-            "kill_chain_stage": "",
             "protocol": flow["protocol"],
             "port": flow["port"],
             "service": flow["service"],
             "state": "established",
             "latency_ms": rng.randint(lat_lo, lat_hi),
             "bytes": rng.randint(b_lo, b_hi),
+            # أعمدة MITRE فاضية دايمًا: الترافيك الطبيعي مش تكنيك هجوم
+            "tactic_id": "",
+            "tactic": "",
+            "technique_id": "",
+            "technique": "",
+            "kill_chain_stage": "",
+            "success": True,
+            "seed": seed,
         })
     return events
-
-
-def write_log(path, events):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
-        writer.writeheader()
-        writer.writerows(events)
 
 
 def main():
@@ -150,13 +146,18 @@ def main():
     parser.add_argument("--duration", type=int, default=60, help="time window in minutes (default: 60)")
     parser.add_argument("--start", default=None, help="start time ISO-8601 UTC (default: now)")
     parser.add_argument("--seed", type=int, default=42, help="random seed for repeatability")
-    parser.add_argument("--out", default=str(DEFAULT_OUT), help="output CSV path")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="output event log CSV path")
+    parser.add_argument("--ground-truth", default=str(DEFAULT_GROUND_TRUTH),
+                        help="ground truth CSV path")
     args = parser.parse_args()
 
     if args.events < 1 or args.duration < 1:
         print("Error: --events and --duration must be at least 1", file=sys.stderr)
         return 1
 
+    # نفس seed + events + duration = نفس الـ run_id (التشغيل التاني بيستبدل الأول)
+    run_id = make_run_id("benign_traffic", args.seed,
+                         f"n{args.events}", f"d{args.duration}")
     try:
         start = (datetime.fromisoformat(args.start) if args.start
                  else datetime.now(timezone.utc))
@@ -164,12 +165,26 @@ def main():
             start = start.replace(tzinfo=timezone.utc)
         network = load_network(args.network)
         flows = build_flows(network)
-    except (FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        events = generate_events(flows, args.events, start, args.duration,
+                                 seed=args.seed, run_id=run_id)
+        write_events(args.out, events, run_id)
+        write_ground_truth({
+            "run_id": run_id,
+            "scenario": "benign_traffic",
+            "label": "benign",
+            "source": "multiple",
+            "target": "multiple",
+            "success": True,
+            "reason": "normal_activity",
+            "privilege_level": "none",
+            "started_at": events[0]["timestamp"],
+            "ended_at": events[-1]["timestamp"],
+            "seed": args.seed,
+        }, args.ground_truth)
+    except (FileNotFoundError, ValueError, json.JSONDecodeError, OSError) as e:
+        # OSError: غالباً الملف مفتوح في Excel أو مفيش صلاحية كتابة
         print(f"Error: {e}", file=sys.stderr)
         return 1
-
-    events = generate_events(flows, args.events, start, args.duration, seed=args.seed)
-    write_log(args.out, events)
 
     print(f"Network: {network.get('network_name', '(unnamed)')}   "
           f"Flow types: {len(flows)}")
@@ -181,6 +196,7 @@ def main():
               f" -> {f['target']}:{f['port']} ({f['service']})  {n} events")
     print(f"Events: {len(events)}   Window: {events[0]['timestamp']}  ->  {events[-1]['timestamp']}")
     print(f"Log written to: {args.out}")
+    print(f"Ground truth updated: {args.ground_truth}")
     return 0
 
 

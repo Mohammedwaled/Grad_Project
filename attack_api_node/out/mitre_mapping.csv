@@ -1,0 +1,6 @@
+﻿"attack_name","attack_technique","technique_name","attack_tactic","tactic_id","kill_chain_stage","is_subtechnique","data_source","fetched_at"
+"Port Scanning","T1046","Network Service Discovery","discovery","TA0007","Actions on Objectives","False","taxii","2026-11-27"
+"Brute Force","T1110.001","Password Guessing","credential-access","TA0006","Exploitation","True","taxii","2026-11-27"
+"Web Exploitation","T1190","Exploit Public-Facing Application","initial-access","TA0001","Delivery","False","taxii","2026-11-27"
+"Privilege Escalation","T1068","Exploitation for Privilege Escalation","privilege-escalation","TA0004","Exploitation","False","taxii","2026-11-27"
+"Lateral Movement","T1021.002","SMB/Windows Admin Shares","lateral-movement","TA0008","Actions on Objectives","True","taxii","2026-11-27"

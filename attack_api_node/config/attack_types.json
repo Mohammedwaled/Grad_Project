@@ -1,0 +1,10 @@
+{
+  "_note": "PLACEHOLDER: the 5 Core attack types of the Scenario Engine (C1). Replace names / ATT&CK IDs with the team's real list. Every ID is validated against the live ATT&CK data at /attack-types.",
+  "attack_types": {
+    "brute_force_ssh":      {"description": "SSH brute force",              "steps": [{"attack_id": "T1110", "tactic": "credential-access"}]},
+    "sql_injection":        {"description": "SQL injection on web app",     "steps": [{"attack_id": "T1190", "tactic": "initial-access"}]},
+    "phishing":             {"description": "Phishing for initial access",  "steps": [{"attack_id": "T1566", "tactic": "initial-access"}]},
+    "privilege_escalation": {"description": "Local privilege escalation",   "steps": [{"attack_id": "T1068", "tactic": "privilege-escalation"}]},
+    "lateral_movement":     {"description": "Lateral movement over SMB/RDP","steps": [{"attack_id": "T1021", "tactic": "lateral-movement"}]}
+  }
+}
