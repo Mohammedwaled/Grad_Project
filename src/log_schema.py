@@ -7,6 +7,7 @@
 """
 import csv
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
@@ -77,6 +78,14 @@ def make_run_id(scenario, seed, *parts):
     """
     tokens = [scenario, *[str(p) for p in parts if p], f"s{seed if seed is not None else 'none'}"]
     return "-".join(tokens)
+
+
+def parse_start(text):
+    """يحوّل --start لتوقيت UTC، ويرجع None لو متبعتش (يعني دلوقتي)."""
+    if not text:
+        return None
+    start = datetime.fromisoformat(text)
+    return start if start.tzinfo else start.replace(tzinfo=timezone.utc)
 
 
 def upsert_csv(path, fieldnames, rows, run_id):

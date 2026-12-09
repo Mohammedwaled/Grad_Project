@@ -12,6 +12,7 @@ from log_schema import (  # noqa: E402
     DEFAULT_GROUND_TRUTH,
     load_mitre_info as _load_mitre_info,
     make_run_id,
+    parse_start,
     write_events,
     write_ground_truth,
 )
@@ -67,12 +68,12 @@ def scan_ports(twin, target, ports=None, seed=None):
 
 
 def run_port_scan_scenario(twin, attacker, target, ports=None, seed=None,
-                           mitre_info=None):
+                           mitre_info=None, start=None):
     """ينفذ سيناريو Port Scanning كامل، ويرجع (سجل الهجوم، تفاصيل كل بورت)."""
     # لو محدش مرر بيانات MITRE، نقراها من الكاتالوج بالتكنيك الافتراضي
     mitre_info = mitre_info or load_mitre_info()
 
-    started_at = datetime.now(timezone.utc)
+    started_at = start or datetime.now(timezone.utc)
     scan_results = scan_ports(twin, target, ports=ports, seed=seed)
     # المدة = مجموع أزمنة الرد، عشان تتطابق مع توقيت صفوف الـ log
     ended_at = started_at + timedelta(
@@ -146,6 +147,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="random seed for repeatability")
     parser.add_argument("--technique", default=DEFAULT_TECHNIQUE_ID,
                         help="MITRE technique id from the catalog (default: T1046)")
+    parser.add_argument("--start", default=None,
+                        help="start time ISO-8601 UTC (default: now)")
     parser.add_argument("--catalog", default=str(DEFAULT_CATALOG),
                         help="path to mitre_catalog.csv")
     parser.add_argument(
@@ -161,7 +164,8 @@ def main():
         mitre_info = load_mitre_info(args.technique, args.catalog)
         twin = build_twin_from_file()
         record, scan_results = run_port_scan_scenario(
-            twin, args.attacker, args.target, seed=args.seed, mitre_info=mitre_info
+            twin, args.attacker, args.target, seed=args.seed, mitre_info=mitre_info,
+            start=parse_start(args.start)
         )
         write_scan_log(args.out, record, scan_results)
         write_ground_truth(record, args.ground_truth)
