@@ -153,7 +153,7 @@ def main():
                         help="path to mitre_catalog.csv")
     parser.add_argument(
         "--out",
-        default=str(PROJECT_DIR / "data" / "attacks" / "port_scan_log.csv"),
+        default=str(PROJECT_DIR / "outputs" / "attacks" / "port_scan_log.csv"),
         help="output event log CSV path",
     )
     parser.add_argument("--ground-truth", default=str(DEFAULT_GROUND_TRUTH),

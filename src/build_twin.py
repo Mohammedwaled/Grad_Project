@@ -7,7 +7,7 @@ import networkx as nx
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 
-sys.path.insert(0, str(PROJECT_DIR / "data" / "schema" / "src"))
+sys.path.insert(0, str(PROJECT_DIR / "src"))
 from validate_config import (  
     DEFAULT_DATA_FILE,
     DEFAULT_SCHEMA_FILE,

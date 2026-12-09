@@ -16,8 +16,8 @@ from log_schema import (  # noqa: E402
 )
 
 # نفس ملف الشبكة اللي الـ Digital Twin بيتبني منه
-DEFAULT_NETWORK = PROJECT_DIR / "data" / "network.json"
-DEFAULT_OUT = PROJECT_DIR / "data" / "benign" / "benign_traffic_log.csv"
+DEFAULT_NETWORK = PROJECT_DIR / "config" / "network.json"
+DEFAULT_OUT = PROJECT_DIR / "outputs" / "benign" / "benign_traffic_log.csv"
 
 # مستخدمين عاديين من برا الـ twin (مش أجهزة فيه)، بيستخدموا الخدمات المتاحة للعملاء
 CLIENTS = ["client-01", "client-02", "client-03", "client-04"]

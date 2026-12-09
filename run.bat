@@ -11,9 +11,14 @@ if not exist "%PY%" (
     exit /b 1
 )
 
+for %%D in (outputs\attacks outputs\benign outputs\ground_truth outputs\reports) do (
+    if not exist "%%D" mkdir "%%D"
+)
+
 if /i "%~1"=="validate" goto validate
 if /i "%~1"=="twin" goto twin
 if /i "%~1"=="test" goto test
+if /i "%~1"=="generate" goto generate
 goto help
 
 :setup
@@ -30,7 +35,7 @@ if not exist "%PY%" (
 exit /b %errorlevel%
 
 :validate
-"%PY%" data\schema\src\validate_config.py %2
+"%PY%" src\validate_config.py %2
 exit /b %errorlevel%
 
 :twin
@@ -38,9 +43,17 @@ exit /b %errorlevel%
 exit /b %errorlevel%
 
 :test
-"%PY%" -m unittest discover -s data\schema\tests
-if errorlevel 1 exit /b 1
 "%PY%" -m unittest discover -s tests
+exit /b %errorlevel%
+
+:generate
+"%PY%" src\attacks\port_scan.py --seed 42 --start 2026-12-02T02:00:00+00:00
+if errorlevel 1 exit /b 1
+"%PY%" src\attacks\web_exploit.py --seed 42 --start 2026-12-02T02:00:00+00:00
+if errorlevel 1 exit /b 1
+"%PY%" src\benign\benign_traffic.py --seed 42 --start 2026-12-02T02:00:00+00:00
+if errorlevel 1 exit /b 1
+"%PY%" src\validate_ground_truth.py
 exit /b %errorlevel%
 
 :help
@@ -48,8 +61,9 @@ echo.
 echo Usage:  .\run ^<command^>
 echo.
 echo   setup      create .venv if missing + install requirements (once)
-echo   validate   check data\network.json  (or:  .\run validate path\to\file.json)
+echo   validate   check config\network.json  (or:  .\run validate path\to\file.json)
 echo   twin       build and print the digital twin
 echo   test       run all tests
+echo   generate   generate logs + ground truth and validate them
 echo.
 exit /b 0

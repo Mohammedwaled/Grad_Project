@@ -14,7 +14,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 
 # مسار الكاتالوج (غيّره هنا بس لو الملف اتنقل)
 DEFAULT_CATALOG = PROJECT_DIR / "attack_api_node" / "out" / "mitre_catalog.csv"
-DEFAULT_GROUND_TRUTH = PROJECT_DIR / "data" / "ground_truth" / "ground_truth_v1.csv"
+DEFAULT_GROUND_TRUTH = PROJECT_DIR / "outputs" / "ground_truth" / "ground_truth_v1.csv"
 
 # أعمدة الـ Event log (نفسها في كل السيناريوهات، والفاضي بيتساب فاضي)
 # success على مستوى الحدث = نتيجة التشغيلة كلها، والنتيجة الفعلية للحدث نفسه في state

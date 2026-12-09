@@ -63,7 +63,7 @@ def main():
         return 1
     events = []
     for folder in ("attacks", "benign"):
-        for path in sorted((PROJECT_DIR / "data" / folder).glob("*.csv")):
+        for path in sorted((PROJECT_DIR / "outputs" / folder).glob("*.csv")):
             columns, found = read_csv(path)
             if "run_id" not in columns:
                 print(f"Error: {path.name} uses an old layout", file=sys.stderr)
