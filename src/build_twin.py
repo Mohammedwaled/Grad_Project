@@ -7,16 +7,14 @@ import networkx as nx
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 
-# استيراد الـ Validator من فولدر data/schema/src
 sys.path.insert(0, str(PROJECT_DIR / "data" / "schema" / "src"))
-from validate_config import (  # noqa: E402
+from validate_config import (  
     DEFAULT_DATA_FILE,
     DEFAULT_SCHEMA_FILE,
     load_json,
     validate_data,
 )
 
-# 4 مستويات أهمية للأصول، ولكل مستوى رقم نقدر نحسب به لاحقًا (Risk / Path Ranking)
 CRITICALITY_SCORE = {"low": 1, "medium": 2, "high": 3, "critical": 4}
 
 
