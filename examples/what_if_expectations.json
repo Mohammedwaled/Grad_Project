@@ -1,0 +1,20 @@
+[
+  {
+    "id": "review-web-service-routing",
+    "source": "fw-01",
+    "target": "web-01",
+    "protocol": "TCP",
+    "port": 443,
+    "before": "ALLOW",
+    "after": "ALLOW"
+  },
+  {
+    "id": "review-workstation-management-policy",
+    "source": "ws-01",
+    "target": "web-01",
+    "protocol": "TCP",
+    "port": 22,
+    "before": "DENY",
+    "after": "DENY"
+  }
+]

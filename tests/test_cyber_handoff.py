@@ -8,7 +8,14 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from cyber_handoff import compare_networks, export_handoff, load_network, validated_run_data, write_csv
+from cyber_handoff import (
+    check_policy_expectations,
+    compare_networks,
+    export_handoff,
+    load_network,
+    validated_run_data,
+    write_csv,
+)
 from log_schema import EVENT_FIELDS, GT_FIELDS
 from validate_config import DEFAULT_DATA_FILE
 
@@ -67,3 +74,18 @@ class CyberHandoffTests(unittest.TestCase):
         change = report["connection_changes"][0]
         self.assertEqual(change["before"][0]["status"], "ALLOW")
         self.assertEqual(change["after"][0]["status"], "DENY")
+
+    def test_policy_checks_distinguish_removed_connections_from_denied_connections(self):
+        after = deepcopy(self.config)
+        del after["connections"][0]
+        report = compare_networks(self.config, after)
+        expectation = {
+            "id": "removed", "source": "fw-01", "target": "web-01", "protocol": "TCP", "port": 443,
+            "before": "ALLOW", "after": "UNCONFIGURED",
+        }
+        check, mismatch = check_policy_expectations(report, [
+            expectation, {**expectation, "id": "mismatch", "after": "DENY"}
+        ])
+        self.assertTrue(check["passed"])
+        self.assertFalse(mismatch["passed"])
+        self.assertEqual(mismatch["actual"]["after"], "UNCONFIGURED")

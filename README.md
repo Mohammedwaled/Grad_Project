@@ -11,7 +11,9 @@ Run these from the project folder:
     .\run graph       # export the graph from the default network configuration
     .\run security    # export the network security state
     .\run handoff     # export Cyber deliverables from existing logs
-    .\run generate    # generate the existing logs and export the Cyber handoff and graph
+    .\run replay      # export the offline scenario fixtures
+    .\run readiness   # report scenario coverage and lab markers
+    .\run generate    # generate logs, replay fixtures, and export Cyber reports
 
 `run.bat` always uses the project's `.venv`, so no activation is needed.
 
@@ -65,3 +67,25 @@ To include recorded paths and impact for both sides, pass `--before-source` and
 associated with each recording. The folders use the same `ground_truth/`,
 `attacks/`, and `benign/` layout as `outputs/`. The command preserves the
 recordings' lab verification flags.
+
+### Offline scenario replay and coverage
+
+`run replay` exports predefined synthetic outcomes for Brute Force, Privilege
+Escalation, and Lateral Movement to `outputs/scenario_replay/`. The fixture
+Ground Truth uses `fixture-replay-` run IDs and marks every run `in_lab=False`.
+The outcomes are fixed input records for checking the CSV and JSON handoff.
+
+`run readiness` writes `outputs/reports/cyber_readiness.json` for the five project
+scenarios. It counts fixtures, other recorded runs, runs marked `in_lab=True`
+in their source Ground Truth, and lab-marked runs with explicit impact evidence.
+It also counts runs with a recorded path. Use `cyber_scenarios.py readiness --source`
+for a custom run folder and repeat `--source` to combine folders.
+
+### What-If firewall checks
+
+Pass `--expectations examples/what_if_expectations.json` to the `compare` command
+to check configured connection decisions in both snapshots. Set each entry's
+`before` and `after` values to the intended outcomes. Supported values are
+`ALLOW`, `DENY`, `INVALID`, and `UNCONFIGURED`. The last value means the
+connection is absent from that snapshot. The command saves actual and expected
+results in the comparison report and exits with status 1 on a mismatch.

@@ -19,6 +19,8 @@ OUTPUTS = PROJECT_DIR / "outputs"
 IMPACT_FIELDS = ("affected_asset", "affected_account", "affected_service")
 OBSERVED_FIELDS = ("run_id", "scenario", "timestamp", "target", "service", "state", "success")
 TIMELINE_FIELDS = (*OBSERVED_FIELDS, "in_lab", "impact_evidence", *IMPACT_FIELDS)
+CONNECTION_FIELDS = ("source", "target", "protocol", "port")
+EXPECTED_STATUSES = {"ALLOW", "DENY", "INVALID", "UNCONFIGURED"}
 
 
 def load_network(path):
@@ -76,7 +78,7 @@ def compare_networks(before, after):
     for side, state in snapshots.items():
         grouped = defaultdict(list)
         for edge in state["reachability"]["connections"]:
-            key = (edge["source"], edge["target"], edge["protocol"], edge["port"])
+            key = tuple(edge[field] for field in CONNECTION_FIELDS)
             grouped[key].append(edge)
         connections[side] = grouped
 
@@ -87,6 +89,42 @@ def compare_networks(before, after):
         if old != new:
             changes.append({"before": old, "after": new})
     return {"schema_version": 1, **snapshots, "connection_changes": changes}
+
+
+def check_policy_expectations(comparison, expectations):
+    if not isinstance(expectations, list) or not expectations:
+        raise ValueError("Policy expectations must be a non-empty JSON array")
+
+    decisions = {}
+    for side in ("before", "after"):
+        decisions[side] = {
+            tuple(edge[field] for field in CONNECTION_FIELDS): edge["status"]
+            for edge in comparison[side]["reachability"]["connections"]
+        }
+    results = []
+    seen = set()
+    for check in expectations:
+        if not isinstance(check, dict):
+            raise ValueError("Each policy expectation must be a JSON object")
+        check_id = check.get("id")
+        source, target, protocol, port = (check.get(field) for field in CONNECTION_FIELDS)
+        if not isinstance(check_id, str) or not check_id.strip() or check_id in seen:
+            raise ValueError("Each policy expectation needs a unique, non-empty id")
+        seen.add(check_id)
+        if (not all(isinstance(node, str) and node.strip() for node in (source, target))
+                or protocol not in ("TCP", "UDP") or type(port) is not int or not 1 <= port <= 65535):
+            raise ValueError(f"{check_id}: invalid connection")
+
+        expected = {side: check.get(side) for side in ("before", "after")}
+        if any(not isinstance(value, str) or value not in EXPECTED_STATUSES
+               for value in expected.values()):
+            raise ValueError(f"{check_id}: invalid expected firewall status")
+        key = (source, target, protocol, port)
+        actual = {side: decisions[side].get(key, "UNCONFIGURED") for side in expected}
+        results.append({
+            "id": check_id, "expected": expected, "actual": actual, "passed": actual == expected,
+        })
+    return results
 
 
 def write_json(path, data):
@@ -144,6 +182,7 @@ def main():
     compare.add_argument("--out", type=Path, default=OUTPUTS / "comparison")
     compare.add_argument("--before-source", type=Path, help="before run output folder")
     compare.add_argument("--after-source", type=Path, help="after run output folder")
+    compare.add_argument("--expectations", type=Path, help="JSON policy checks for both configurations")
     args = parser.parse_args()
 
     try:
@@ -154,6 +193,8 @@ def main():
                 parser.error("provide both --before-source and --after-source")
             before, after = load_network(args.before), load_network(args.after)
             report = compare_networks(before, after)
+            if args.expectations is not None:
+                report["policy_checks"] = check_policy_expectations(report, load_json(args.expectations))
             if args.before_source is not None:
                 before_data = validated_run_data(args.before_source)
                 after_data = validated_run_data(args.after_source)
@@ -163,6 +204,8 @@ def main():
             write_json(args.out / "before_config.json", before)
             write_json(args.out / "after_config.json", after)
             write_json(args.out / "security_comparison.json", report)
+            if any(not check["passed"] for check in report.get("policy_checks", [])):
+                parser.exit(1, f"Policy checks failed. See {args.out / 'security_comparison.json'}\n")
         else:
             state = security_state(load_network(args.config))
             args.out.parent.mkdir(parents=True, exist_ok=True)

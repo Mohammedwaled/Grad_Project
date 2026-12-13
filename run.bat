@@ -21,6 +21,8 @@ if /i "%~1"=="test" goto test
 if /i "%~1"=="graph" goto graph
 if /i "%~1"=="security" goto security
 if /i "%~1"=="handoff" goto handoff
+if /i "%~1"=="replay" goto replay
+if /i "%~1"=="readiness" goto readiness
 if /i "%~1"=="generate" goto generate
 goto help
 
@@ -61,6 +63,14 @@ exit /b %errorlevel%
 "%PY%" src\cyber_handoff.py handoff
 exit /b %errorlevel%
 
+:replay
+"%PY%" src\cyber_scenarios.py replay
+exit /b %errorlevel%
+
+:readiness
+"%PY%" src\cyber_scenarios.py readiness
+exit /b %errorlevel%
+
 :generate
 "%PY%" src\attacks\port_scan.py --seed 42 --start 2026-12-02T02:00:00+00:00
 if errorlevel 1 exit /b 1
@@ -71,6 +81,10 @@ if errorlevel 1 exit /b 1
 "%PY%" src\cyber_handoff.py handoff
 if errorlevel 1 exit /b 1
 "%PY%" src\attack_graph.py
+if errorlevel 1 exit /b 1
+"%PY%" src\cyber_scenarios.py replay
+if errorlevel 1 exit /b 1
+"%PY%" src\cyber_scenarios.py readiness
 exit /b %errorlevel%
 
 :help
@@ -84,6 +98,8 @@ echo   test       run all tests
 echo   graph      export the network and firewall decisions to JSON
 echo   security   export the network security state to JSON
 echo   handoff    export Cyber deliverables from existing logs
-echo   generate   generate logs and export the Cyber handoff and graph
+echo   replay     export the offline scenario fixtures
+echo   readiness  report fixture, recorded, and lab-marked scenario coverage
+echo   generate   generate logs, replay fixtures, and export Cyber reports
 echo.
 exit /b 0
