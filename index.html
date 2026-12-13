@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwinSec AI — Cyber Attack Simulation Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- login-->
+  <div id="login-page" class="login-container">
+    <div class="login-card">
+      <div class="logo-box">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h2>TwinSec AI</h2>
+      <p class="subtitle">Cyber Digital Twin & Risk Platform</p>
+
+      <!-- message error -->
+      <div id="error-message" class="error-box hidden"></div>
+
+      <!-- Sign In (new email = account is created automatically) -->
+      <form id="login-form" novalidate>
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="text" id="username" placeholder="example@gmail.com" autocomplete="off" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Your password" autocomplete="off" required>
+          </div>
+          <p class="hint-text">New here? Enter an email and a password (6+ characters, one capital letter, one number) and your account is created.</p>
+        </div>
+
+        <button type="submit" id="login-btn" class="btn-primary">Sign In</button>
+      </form>
+      <p class="footer-note">Authorized Personnel Only • IEEE Project Demo</p>
+    </div>
+  </div>
+
+  <!-- dashboard-->
+  <div id="dashboard-page" class="dashboard-container hidden">
+    
+    <!-- sidebar-->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-shield-halved logo-icon"></i>
+        <div>
+          <h3>TwinSec AI</h3>
+          <span class="status-online">● System Online</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="nav-item active" onclick="switchTab('dashboard', event)"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="#" class="nav-item" onclick="switchTab('network', event)"><i class="fa-solid fa-network-wired"></i> Network Config</a>
+        <a href="#" class="nav-item" onclick="switchTab('pipeline', event)"><i class="fa-solid fa-database"></i> Data Pipeline</a>
+        <a href="#" class="nav-item" onclick="switchTab('scenarios', event)"><i class="fa-solid fa-crosshairs"></i> Attack Scenarios</a>
+        <a href="#" class="nav-item" onclick="switchTab('ai', event)"><i class="fa-solid fa-brain"></i> AI Predictions</a>
+        <a href="#" class="nav-item" onclick="switchTab('whatif', event)"><i class="fa-solid fa-code-compare"></i> What-If Analysis</a>
+        <a href="#" class="nav-item" onclick="switchTab('reports', event)"><i class="fa-solid fa-file-contract"></i> Reports</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="logout()" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- main content -->
+    <main class="main-content">
+      <header class="top-header">
+        <span class="module-tag" id="current-module-title">MODULE: DASHBOARD</span>
+        <div class="user-profile">
+          <div class="user-info">
+            <span class="user-name">Security Analyst</span>
+            <span class="user-role">Admin Mode</span>
+          </div>
+          <div class="avatar">MS</div>
+        </div>
+      </header>
+
+      <!-- 1.  dashboard-->
+      <section id="tab-dashboard" class="tab-content">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <p>Network Assets</p>
+              <h3 id="kpi-assets">0 Nodes</h3>
+            </div>
+            <i class="fa-solid fa-server icon-blue"></i>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <p>Active Vulnerabilities</p>
+              <h3 id="kpi-vulns">0 Found</h3>
+            </div>
+            <i class="fa-solid fa-triangle-exclamation icon-red"></i>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <p>Overall Risk Score</p>
+              <h3>0 / 100</h3>
+            </div>
+            <i class="fa-solid fa-chart-line icon-amber"></i>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <p>Simulated Scenarios</p>
+              <h3 id="kpi-scenarios">0 Executed</h3>
+            </div>
+            <i class="fa-solid fa-diagram-project icon-emerald"></i>
+          </div>
+        </div>
+
+        <div class="dashboard-sections">
+          <div class="card-box flex-2">
+            <h3>Recent Attack Simulations</h3>
+            <ul class="simulation-list" id="recent-sims">
+              <li>
+                <div>
+                  <strong>External Reconnaissance via Port 443</strong>
+                  <span>Target: Web Server Alpha</span>
+                </div>
+                <span class="badge badge-danger">Compromised</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Lateral Movement via SSH Brute-Force</strong>
+                  <span>Target: Internal DB Host</span>
+                </div>
+                <span class="badge badge-success">Blocked</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Privilege Escalation (CVE-2024-XXXX)</strong>
+                  <span>Target: Gateway Router</span>
+                </div>
+                <span class="badge badge-danger">Compromised</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-box flex-1">
+            <h3>AI Engine Status</h3>
+            <p class="sub-text">GNN & Risk Predictions</p>
+            <div class="status-box">
+              <p>Model Status</p>
+              <strong class="text-emerald">Active & Ready</strong>
+            </div>
+            <div class="status-box mt-10">
+              <p>Ground Truth Data</p>
+              <strong class="text-blue">Synced with Cyber Engine</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. network-->
+      <section id="tab-network" class="tab-content hidden">
+        <div class="card-box">
+          <h3>Network Configuration & Digital Twin</h3>
+          <p class="sub-text">Upload a network.json file (devices, services, vulnerabilities, connections)</p>
+          <div class="upload-zone" id="upload-zone">
+            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+            <h4>Drag & Drop Network Configuration File</h4>
+            <p>Supports structured JSON schemas</p>
+            <button type="button" class="btn-primary-sm" id="browse-btn">Browse File</button>
+            <button type="button" class="btn-secondary-sm" id="reset-twin-btn">Use project data</button>
+            <input type="file" id="twin-file" accept=".json,application/json" class="hidden">
+          </div>
+          <div id="twin-msg" class="hidden"></div>
+        </div>
+
+        <div id="twin-viewer">
+          <div class="tw-tabs">
+            <button type="button" class="tw-tab active" data-tw-tab="devices">Devices</button>
+            <button type="button" class="tw-tab" data-tw-tab="connections">Connections</button>
+            <button type="button" class="tw-tab" data-tw-tab="graph">Network Graph</button>
+            <span class="tw-meta" id="tw-meta"></span>
+          </div>
+          <div class="dashboard-sections">
+            <div class="card-box flex-2" id="tw-view"></div>
+            <div class="card-box flex-1" id="tw-detail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2b. data pipeline-->
+      <section id="tab-pipeline" class="tab-content hidden">
+        <div class="card-box">
+          <h3>Data Pipeline Results</h3>
+          <p class="sub-text">Raw logs → clean → sessions → features. Shows the pipeline output used by the AI models.</p>
+          <div class="pl-actions">
+            <button type="button" class="btn-primary-sm" id="pl-csv-btn">Load features.csv</button>
+            <button type="button" class="btn-secondary-sm" id="pl-report-btn">Load report.json</button>
+            <button type="button" class="btn-secondary-sm" id="pl-reset-btn">Use project data</button>
+            <input type="file" id="pl-csv-file" accept=".csv,text/csv" class="hidden">
+            <input type="file" id="pl-report-file" accept=".json,application/json" class="hidden">
+          </div>
+          <div id="pl-msg" class="hidden"></div>
+        </div>
+        <div id="pl-body"></div>
+      </section>
+
+      
+<!-- 3. scenarios-->
+      <section id="tab-scenarios" class="tab-content hidden">
+        <div class="card-box">
+          <h3>Attack Scenario Management</h3>
+          <p class="sub-text">Choose an attack from the MITRE ATT&CK catalog and a target device from the digital twin</p>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Attack Family</label>
+              <select id="sc-family" class="custom-input"></select>
+            </div>
+            <div class="input-group">
+              <label>Attack Technique (MITRE ATT&CK)</label>
+              <select id="sc-technique" class="custom-input"></select>
+            </div>
+            <div class="input-group">
+              <label>Attacker Entry Point</label>
+              <select id="sc-attacker" class="custom-input"></select>
+            </div>
+            <div class="input-group">
+              <label>Target Asset</label>
+              <select id="sc-target" class="custom-input"></select>
+            </div>
+          </div>
+
+          <div id="sc-info" class="sc-info"></div>
+          <button type="button" class="btn-primary-sm" id="sc-run" style="margin-top: 15px;">Show Simulation</button>
+        </div>
+        <div id="sc-result"></div>
+      </section>
+
+      
+<!-- 4.  ai prediction-->
+      <section id="tab-ai" class="tab-content hidden">
+        <div class="card-box">
+          <h3>AI Attack-Success & Risk Predictions </h3>
+          <p class="sub-text">Graph Neural Network (GNN) Path Analysis</p>
+          
+          <div class="kpi-grid" style="margin-top: 15px;">
+            <div class="kpi-card">
+              <div>
+                <p>Predicted Success Rate</p>
+                <h3 class="text-red">89.2%</h3>
+              </div>
+              <i class="fa-solid fa-triangle-exclamation icon-red"></i>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <p>Confidence Score</p>
+                <h3 class="text-blue">94.6%</h3>
+              </div>
+              <i class="fa-solid fa-brain icon-blue"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.  what if analysis-->
+      <section id="tab-whatif" class="tab-content hidden">
+        <div class="card-box">
+          <h3>What-If Security Configuration Analysis </h3>
+          <p class="sub-text">Compare network risk before and after applying security changes</p>
+          
+          <div class="dashboard-sections" style="margin-top: 15px;">
+            <div class="card-box flex-1">
+              <h4>Baseline Configuration</h4>
+              <p class="sub-text text-red">Risk Score: 78.4 / 100 (Vulnerable)</p>
+            </div>
+            <div class="card-box flex-1">
+              <h4>Modified Configuration (+ Firewall Rule)</h4>
+              <p class="sub-text text-emerald">Risk Score: 32.1 / 100 (Secure)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.reports-->
+      <section id="tab-reports" class="tab-content hidden">
+        <div class="card-box text-center" style="padding: 60px;">
+          <h3>Security & Defense Recommendations Report </h3>
+          <p class="sub-text">Consolidated report containing simulation results and AI insights.</p>
+          <button class="btn-primary-sm">Generate PDF Report</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
