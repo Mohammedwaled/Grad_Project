@@ -61,7 +61,7 @@ def load_mitre_info(attack_name, technique_id, catalog_path=DEFAULT_CATALOG):
                 "technique": row["technique_name"],
                 "kill_chain_stage": row["kill_chain_stage"],
                 # in_lab بتتعلّم TRUE يدوي في الإكسيل بعد ما التكنيك يتنفذ فعلاً
-                "in_lab": row["in_lab"].upper() == "TRUE",
+                "in_lab": row.get("in_lab", "").upper() == "TRUE",
             }
 
     valid = ", ".join(r["attack_technique"] for r in family)

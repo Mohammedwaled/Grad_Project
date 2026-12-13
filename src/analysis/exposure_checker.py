@@ -39,7 +39,7 @@ def check_vulnerabilities(device):
                 "port": service["port"],
                 "vulnerability": vuln["id"],
                 "cvss": vuln["cvss"],
-                "description": vuln["description"],
+                "description": vuln.get("description", ""),
                 "severity": (
                     "CRITICAL" if vuln["cvss"] >= 9
                     else "HIGH" if vuln["cvss"] >= 7

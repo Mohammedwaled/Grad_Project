@@ -19,6 +19,8 @@ if /i "%~1"=="validate" goto validate
 if /i "%~1"=="twin" goto twin
 if /i "%~1"=="test" goto test
 if /i "%~1"=="graph" goto graph
+if /i "%~1"=="security" goto security
+if /i "%~1"=="handoff" goto handoff
 if /i "%~1"=="generate" goto generate
 goto help
 
@@ -51,6 +53,14 @@ exit /b %errorlevel%
 "%PY%" src\attack_graph.py %2
 exit /b %errorlevel%
 
+:security
+"%PY%" src\cyber_handoff.py security
+exit /b %errorlevel%
+
+:handoff
+"%PY%" src\cyber_handoff.py handoff
+exit /b %errorlevel%
+
 :generate
 "%PY%" src\attacks\port_scan.py --seed 42 --start 2026-12-02T02:00:00+00:00
 if errorlevel 1 exit /b 1
@@ -58,7 +68,7 @@ if errorlevel 1 exit /b 1
 if errorlevel 1 exit /b 1
 "%PY%" src\benign\benign_traffic.py --seed 42 --start 2026-12-02T02:00:00+00:00
 if errorlevel 1 exit /b 1
-"%PY%" src\validate_ground_truth.py
+"%PY%" src\cyber_handoff.py handoff
 if errorlevel 1 exit /b 1
 "%PY%" src\attack_graph.py
 exit /b %errorlevel%
@@ -72,6 +82,8 @@ echo   validate   check config\network.json  (or:  .\run validate path\to\file.j
 echo   twin       build and print the digital twin
 echo   test       run all tests
 echo   graph      export the network and firewall decisions to JSON
-echo   generate   generate logs, validate ground truth, and export the graph
+echo   security   export the network security state to JSON
+echo   handoff    export Cyber deliverables from existing logs
+echo   generate   generate logs and export the Cyber handoff and graph
 echo.
 exit /b 0
