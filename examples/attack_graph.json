@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "network_name": "CyberDT-Lab",
+  "nodes": [
+    {
+      "id": "app-01",
+      "type": "application_server",
+      "declared_criticality": "medium",
+      "criticality_score": 75.5,
+      "criticality_level": "High"
+    },
+    {
+      "id": "db-01",
+      "type": "database",
+      "declared_criticality": "critical",
+      "criticality_score": 90.5,
+      "criticality_level": "Critical"
+    },
+    {
+      "id": "fw-01",
+      "type": "firewall",
+      "declared_criticality": "high",
+      "criticality_score": 82.0,
+      "criticality_level": "High"
+    },
+    {
+      "id": "web-01",
+      "type": "web_server",
+      "declared_criticality": "high",
+      "criticality_score": 82.0,
+      "criticality_level": "High"
+    },
+    {
+      "id": "ws-01",
+      "type": "workstation",
+      "declared_criticality": "medium",
+      "criticality_score": 47.5,
+      "criticality_level": "Low"
+    }
+  ],
+  "edges": [
+    {
+      "source": "app-01",
+      "target": "db-01",
+      "port": 3306,
+      "protocol": "TCP",
+      "status": "ALLOW",
+      "matched_rule": "FW-004",
+      "reason": "Matched firewall rule"
+    },
+    {
+      "source": "fw-01",
+      "target": "web-01",
+      "port": 443,
+      "protocol": "TCP",
+      "status": "ALLOW",
+      "matched_rule": "FW-001",
+      "reason": "Matched firewall rule"
+    },
+    {
+      "source": "web-01",
+      "target": "app-01",
+      "port": 8080,
+      "protocol": "TCP",
+      "status": "ALLOW",
+      "matched_rule": "FW-002",
+      "reason": "Matched firewall rule"
+    },
+    {
+      "source": "web-01",
+      "target": "db-01",
+      "port": 3306,
+      "protocol": "TCP",
+      "status": "DENY",
+      "matched_rule": "FW-003",
+      "reason": "Matched firewall rule"
+    },
+    {
+      "source": "ws-01",
+      "target": "web-01",
+      "port": 22,
+      "protocol": "TCP",
+      "status": "DENY",
+      "matched_rule": "FW-005",
+      "reason": "Matched firewall rule"
+    }
+  ]
+}
