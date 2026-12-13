@@ -1,0 +1,102 @@
+.network-screen { padding-top:clamp(18px,2.3vw,30px); }
+.network-heading { display:flex; align-items:end; justify-content:space-between; gap:9px; margin-bottom:14px; }
+.network-heading h1 { margin-bottom:6px; }
+.workspace-metadata { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+#upload-zone.drag { outline:2px dashed var(--blue); outline-offset:4px; border-radius:5px; }
+.network-studio { background:var(--surface); border:1px solid var(--outline); border-radius:12px; overflow:hidden; box-shadow:var(--soft-shadow); }
+.studio-toolbar { padding:6px 12px; border-bottom:1px solid var(--outline); }
+.studio-toolbar .tw-tab.active { background:var(--blue-tint); border-color:transparent; }
+.network-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(215px,25%); align-items:stretch; }
+.network-canvas { min-width:0; background:var(--surface); }
+.topology-head { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--graph-outline); background:var(--graph-header); color:var(--graph-text); padding:8px 11px; }
+.topology-title { display:flex; align-items:center; gap:7px; }
+.topology-title i { color:var(--graph-focus); font-size:12px; }
+.topology-title h2 { font-size:14px; }
+.topology-filters { display:flex; align-items:center; gap:2px; padding:2px; border:1px solid var(--graph-outline); border-radius:6px; }
+.topology-filters button { min-height:28px; border:0; border-radius:4px; padding:3px 7px; background:none; color:var(--graph-muted); font-size:11px; }
+.topology-filters button[aria-pressed="true"] { color:var(--graph-text); background:var(--graph-panel); }
+.topology-filters button:hover { color:var(--graph-text); }
+.topology-filters button:focus-visible,.topology-node:focus-visible { outline:2px solid var(--graph-focus); }
+.topology { position:relative; isolation:isolate; display:grid; align-items:center; color:var(--graph-text); }
+.topology-viewport { position:relative; width:100%; min-height:300px; height:clamp(300px,calc(100dvh - 376px),520px); }
+.topology svg.topology-edges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.topology-edges path { fill:none; stroke:var(--graph-route); stroke-width:1.6; vector-effect:non-scaling-stroke; opacity:.84; stroke-linejoin:round; stroke-linecap:round; }
+.topology-edges path.route-bed { stroke:var(--graph); stroke-width:5; opacity:.86; }
+.topology-edges path.denied { stroke:var(--graph-block); stroke-dasharray:4 5; opacity:1; }
+.topology-edges path.unknown { stroke:var(--graph-muted); stroke-dasharray:1 4; }
+.topology-edges path.focused { stroke-width:2; opacity:1; }
+.topology-node { position:absolute; transform:translate(-50%,-50%); max-width:30%; }
+.topology-node:hover { border-color:var(--graph-focus); }
+.topology-device-name { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.topology-node strong { display:block; font:600 11px/1.3 var(--mono); overflow:hidden; text-overflow:ellipsis; }
+.topology-node small { display:block; color:var(--graph-muted); font-size:10px; overflow:hidden; text-overflow:ellipsis; }
+.topology-zone { position:absolute; left:2%; right:2%; padding:7px 9px; pointer-events:none; border:1px solid var(--graph-outline); border-radius:9px; background:var(--graph-zone); color:var(--graph-muted); font:500 10px/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; overflow:hidden; }
+.topology-legend { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-top:1px solid var(--graph-outline); padding:8px 10px; background:var(--graph); color:var(--graph-text); font-size:11px; }
+.topology-legend span { display:flex; align-items:center; gap:5px; }
+.topology-legend span::before { content:""; width:13px; border-top:2px solid var(--graph-route); }
+.topology-legend .denied::before { border-top:2px dashed var(--graph-block); }
+.topology-legend .unknown::before { border-top:2px dotted var(--graph-muted); }
+.topology-legend .topology-count { margin-left:auto; color:var(--graph-muted); }
+.topology-legend .topology-count::before { content:none; }
+.asset-inspector { display:flex; flex-direction:column; justify-content:space-between; border-left:1px solid var(--outline); min-width:0; }
+.inspector-actions { display:flex; flex-wrap:wrap; gap:3px 6px; padding:10px; }
+.inspector-actions .button { font-size:12px; min-height:34px; }
+.asset-inspector #tw-detail { padding:12px 13px 0; }
+.asset-inspector h2 { font-size:clamp(20px,2.4vw,26px); line-height:1.12; overflow-wrap:anywhere; }
+.asset-inspector h5 { margin:10px 0 3px; }
+.asset-inspector .sub-text { margin:3px 0 6px; }
+.asset-inspector details { border-top:1px solid var(--outline); margin-top:7px; padding-top:6px; }
+.asset-inspector summary { color:var(--accent); cursor:pointer; font-size:12px; }
+.asset-links ul { list-style:none; margin:3px 0 0; padding:0; }
+.asset-link { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 0; }
+.asset-link + .asset-link { border-top:1px solid var(--outline); }
+.asset-link strong,.asset-link small { display:block; overflow-wrap:anywhere; }
+.asset-link strong { font-size:12px; }
+.asset-link small { color:var(--muted); font-size:11px; }
+.evidence-tray { border-top:1px solid var(--outline); padding:8px 12px; }
+.evidence-tray header { display:flex; align-items:center; justify-content:space-between; gap:9px; margin-bottom:5px; }
+.evidence-tray h2 { font-size:14px; }
+.evidence-tray .mono { font-size:10px; }
+#linked-evidence { display:flex; gap:5px 10px; flex-wrap:wrap; }
+.evidence-link { display:inline-flex; align-items:center; gap:6px; min-height:31px; padding:4px 7px; text-align:left; font:600 12px/1.35 var(--sans); color:var(--accent); border:1px solid var(--outline); background:var(--surface); border-radius:6px; overflow-wrap:anywhere; }
+.evidence-link:hover { background:var(--blue-tint); }
+.evidence-link small { font-weight:500; font-size:10px; color:var(--muted); }
+.evidence-tray .sub-text { font-size:12px; }
+.tw-search { margin:9px; width:calc(100% - 18px); }
+.asset-select { background:none; border:0; color:var(--accent); padding:0; text-align:left; }
+.overview-metrics,.comparison-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--outline);border-radius:9px;background:var(--surface);margin-bottom:13px;}
+.overview-metrics > div,.comparison-metrics > div {display:grid;padding:12px;gap:5px;}
+.overview-metrics > div+div,.comparison-metrics > div+div {border-left:1px solid var(--outline);}
+.overview-metrics span,.comparison-metrics span {font-size:12px;color:var(--muted);}
+.overview-metrics strong,.comparison-metrics strong {font:600 clamp(19px,3vw,31px)/1 var(--mono);letter-spacing:-.06em;}
+.overview-grid,.evidence-layout,.scenario-grid,.compare-grid {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:12px;align-items:start;}
+.evidence-layout {grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);}
+.data-row,.record-button {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--outline);}
+.data-row:last-child,.record-button:last-child {border-bottom:0;}
+.data-row b,.record-button b {display:block;font-weight:650;overflow-wrap:anywhere;}
+.data-row small,.record-button small {display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere;}
+.record-button {background:transparent;color:inherit;border:0;border-bottom:1px solid var(--outline);text-align:left;width:100%;min-height:47px;}
+.record-button:hover,.record-button[aria-pressed="true"] {background:var(--raised);}
+.record-button[aria-pressed="true"] {box-shadow:inset 2px 0 var(--blue);}
+.evidence-toolbar {display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:9px;margin-bottom:10px;}
+.evidence-toolbar label {min-width:125px;}
+.info-list {margin:0;display:grid;}
+.info-list div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;padding:7px 0;border-top:1px solid var(--outline);}
+.info-list dt {color:var(--muted);font-size:12px;}
+.info-list dd {text-align:right;margin:0;overflow-wrap:anywhere;font-size:13px;}
+.detail-intro {display:grid;gap:4px;margin-bottom:9px;}
+.detail-intro .badge {justify-self:start;}
+.detail-intro h3 {font-size:23px;}
+.detail-block {margin-top:14px;}
+.detail-block h3 {margin-bottom:4px;}
+.detail-block ol {margin:0;padding-left:17px;color:var(--muted);}
+.scenario-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+#sc-result:not(:empty),.report-panel + .report-panel,.comparison-changes {margin-top:12px;}
+.comparison-metrics {grid-template-columns:1fr 1fr;margin-bottom:0;border:0;border-radius:0;}
+.comparison-metrics strong {font-size:23px;}
+.comparison-controls {display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;}
+.ai-output {display:grid;gap:10px;}
+.report-downloads {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;}
+@media(max-width:970px) { .network-layout {grid-template-columns:minmax(0,1fr) minmax(186px,29%);} }
+@media(max-width:760px) { .network-layout,.overview-grid,.evidence-layout,.scenario-grid {grid-template-columns:minmax(0,1fr);} .topology-viewport {min-height:275px;height:55vw;} .asset-inspector {border-left:0;border-top:1px solid var(--outline);} }
+@media(max-width:480px) { .overview-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}.overview-metrics > div:nth-child(3) {border-left:0;} .overview-metrics > div:nth-child(n+3) {border-top:1px solid var(--outline);} .topology-node small {display:none;} .topology-node {min-height:44px;padding:4px 5px;gap:4px;} .topology-node .blueprint-icon {width:19px;height:19px;font-size:10px;} .scenario-fields {grid-template-columns:1fr;} .topology-zone {font-size:9px;} .network-heading {align-items:start;flex-direction:column;} }

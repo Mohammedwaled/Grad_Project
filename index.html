@@ -1,308 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TwinSec AI — Cyber Attack Simulation Platform</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdff">
+  <title>Digital Twin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./assets/styles/base.css">
+  <link rel="stylesheet" href="./assets/styles/blueprint.css">
+  <link rel="stylesheet" href="./assets/styles/auth.css">
+  <link rel="stylesheet" href="./assets/styles/analysis.css">
+  <link rel="stylesheet" href="./assets/styles/workspace.css">
 </head>
 <body>
-
-  <!-- login-->
-  <div id="login-page" class="login-container">
-    <div class="login-card">
-      <div class="logo-box">
-        <i class="fa-solid fa-shield-halved"></i>
-      </div>
-      <h2>TwinSec AI</h2>
-      <p class="subtitle">Cyber Digital Twin & Risk Platform</p>
-
-      <!-- message error -->
-      <div id="error-message" class="error-box hidden"></div>
-
-      <!-- Sign In (new email = account is created automatically) -->
-      <form id="login-form" novalidate>
-        <div class="input-group">
-          <label>Email</label>
-          <div class="input-wrapper">
-            <i class="fa-solid fa-envelope"></i>
-            <input type="text" id="username" placeholder="example@gmail.com" autocomplete="off" required>
-          </div>
+  <main id="login-page" class="auth">
+    <div class="auth-shell">
+      <section class="auth-visual blueprint" aria-labelledby="auth-title">
+        <div class="auth-intro">
+          <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+          <h1 id="auth-title">Digital Twin</h1>
+          <p>Inspect the network, connect evidence to assets and review security changes inside the twin.</p>
         </div>
-
-        <div class="input-group">
-          <label>Password</label>
-          <div class="input-wrapper">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" id="password" placeholder="Your password" autocomplete="off" required>
-          </div>
-          <p class="hint-text">New here? Enter an email and a password (6+ characters, one capital letter, one number) and your account is created.</p>
+        <div class="auth-motif blueprint-grid" aria-hidden="true">
+          <div class="auth-motif-zone auth-motif-zone--gateway"></div>
+          <div class="auth-motif-zone auth-motif-zone--internal"></div>
+          <svg class="auth-motif-routes" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M 22 26 H 73"/>
+            <path d="M 73 26 V 48 Q 73 52 69 52 H 26 Q 22 52 22 56 V 73"/>
+            <path d="M 22 73 H 73"/>
+            <path class="denied" d="M 73 26 V 73"/>
+          </svg>
+          <span class="auth-motif-device blueprint-device auth-motif-device--firewall"><span class="blueprint-icon"><i class="fa-solid fa-shield-halved"></i></span><b>fw-01</b></span>
+          <span class="auth-motif-device blueprint-device is-active auth-motif-device--web"><span class="blueprint-icon"><i class="fa-solid fa-server"></i></span><b>web-01</b></span>
+          <span class="auth-motif-device blueprint-device auth-motif-device--app"><span class="blueprint-icon"><i class="fa-solid fa-layer-group"></i></span><b>app-01</b></span>
+          <span class="auth-motif-device blueprint-device auth-motif-device--database"><span class="blueprint-icon"><i class="fa-solid fa-database"></i></span><b>db-01</b></span>
         </div>
-
-        <button type="submit" id="login-btn" class="btn-primary">Sign In</button>
-      </form>
-      <p class="footer-note">Authorized Personnel Only • IEEE Project Demo</p>
+        <span class="auth-foot mono">CYBERDT LAB <span></span> PROJECT WORKSPACE</span>
+      </section>
+      <section class="auth-form" aria-labelledby="sign-in-title">
+        <p class="eyebrow">Local demo</p>
+        <h2 id="sign-in-title">Open your workspace</h2>
+        <p class="sub-text">Sign in or create a demo account in this browser.</p>
+        <div id="error-message" class="error-box hidden" role="alert"></div>
+        <form id="login-form" novalidate>
+          <label for="username">Email address</label>
+          <input type="email" id="username" placeholder="you@example.com" autocomplete="email" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" aria-describedby="password-hint" required>
+          <p class="hint-text" id="password-hint">New accounts need 6+ characters, an uppercase letter and a number.</p>
+          <button type="submit" id="login-btn" class="button button--primary" disabled>Open workspace <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </form>
+      </section>
     </div>
-  </div>
+  </main>
 
-  <!-- dashboard-->
-  <div id="dashboard-page" class="dashboard-container hidden">
-    
-    <!-- sidebar-->
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <i class="fa-solid fa-shield-halved logo-icon"></i>
-        <div>
-          <h3>TwinSec AI</h3>
-          <span class="status-online">● System Online</span>
-        </div>
-      </div>
-
-      <nav class="sidebar-menu">
-        <a href="#" class="nav-item active" onclick="switchTab('dashboard', event)"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
-        <a href="#" class="nav-item" onclick="switchTab('network', event)"><i class="fa-solid fa-network-wired"></i> Network Config</a>
-        <a href="#" class="nav-item" onclick="switchTab('pipeline', event)"><i class="fa-solid fa-database"></i> Data Pipeline</a>
-        <a href="#" class="nav-item" onclick="switchTab('scenarios', event)"><i class="fa-solid fa-crosshairs"></i> Attack Scenarios</a>
-        <a href="#" class="nav-item" onclick="switchTab('ai', event)"><i class="fa-solid fa-brain"></i> AI Predictions</a>
-        <a href="#" class="nav-item" onclick="switchTab('whatif', event)"><i class="fa-solid fa-code-compare"></i> What-If Analysis</a>
-        <a href="#" class="nav-item" onclick="switchTab('reports', event)"><i class="fa-solid fa-file-contract"></i> Reports</a>
+  <div id="dashboard-page" class="app hidden">
+    <header class="app-bar">
+      <div class="app-brand"><a class="brand" href="#network" data-open="network"><span class="brand-mark"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>Digital Twin</a></div>
+      <nav class="top-navigation" aria-label="Workspace modules">
+        <button type="button" class="nav-item" data-module="dashboard" aria-controls="tab-dashboard">Overview</button>
+        <button type="button" class="nav-item" data-module="network" aria-controls="tab-network">Network</button>
+        <button type="button" class="nav-item" data-module="scenarios" aria-controls="tab-scenarios">Scenarios</button>
+        <button type="button" class="nav-item" data-module="evidence" aria-controls="tab-evidence">Evidence</button>
+        <button type="button" class="nav-item" data-module="whatif" aria-controls="tab-whatif">What-If</button>
+        <button type="button" class="nav-item" data-module="pipeline" aria-controls="tab-pipeline">Data</button>
+        <button type="button" class="nav-item" data-module="ai" aria-controls="tab-ai">AI review</button>
+        <button type="button" class="nav-item" data-module="reports" aria-controls="tab-reports">Reports</button>
       </nav>
-
-      <div class="sidebar-footer">
-        <button onclick="logout()" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
-      </div>
-    </aside>
-
-    <!-- main content -->
-    <main class="main-content">
-      <header class="top-header">
-        <span class="module-tag" id="current-module-title">MODULE: DASHBOARD</span>
-        <div class="user-profile">
-          <div class="user-info">
-            <span class="user-name">Security Analyst</span>
-            <span class="user-role">Admin Mode</span>
+      <div class="app-actions"><div class="app-context"><i class="fa-solid fa-circle" aria-hidden="true"></i><span id="workspace-name">CyberDT Lab</span><span class="context-divider" aria-hidden="true"></span><span id="workspace-origin">Project snapshot</span></div>
+      <button type="button" class="button button--quiet btn-logout"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span>Sign out</span></button></div>
+    </header>
+    <main class="work-area" id="main-content">
+        <section id="tab-dashboard" class="screen hidden" aria-label="Overview">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / overview</p><h1 tabindex="-1">Security overview</h1><p class="sub-text">A summary of the active network and available Cyber handoff evidence.</p></div><button class="button button--primary" type="button" data-open="network">Open network <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></header>
+          <div class="overview-metrics">
+            <div><span>Modeled assets</span><strong id="kpi-assets">—</strong></div>
+            <div><span>Configured connections</span><strong id="kpi-connections">—</strong></div>
+            <div><span>Vulnerability findings</span><strong id="kpi-vulns">—</strong></div>
+            <div><span>Lab-verified runs</span><strong id="kpi-verified">—</strong></div>
           </div>
-          <div class="avatar">MS</div>
-        </div>
-      </header>
+          <div class="overview-grid">
+            <article class="surface"><header class="surface-heading"><h2>Scenario coverage</h2><button type="button" class="button button--quiet" data-open="evidence">Open evidence <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></header><div id="coverage-summary"></div></article>
+            <article class="surface"><header class="surface-heading"><h2>Data availability</h2></header><div id="data-summary"></div></article>
+          </div>
+        </section>
 
-      <!-- 1.  dashboard-->
-      <section id="tab-dashboard" class="tab-content">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div>
-              <p>Network Assets</p>
-              <h3 id="kpi-assets">0 Nodes</h3>
+        <section id="tab-network" class="screen network-screen" aria-label="Network">
+          <header class="network-heading">
+            <div><h1 tabindex="-1">Network</h1><p id="tw-meta" class="workspace-metadata mono"></p></div>
+            <div id="upload-zone" class="button-row">
+              <button type="button" id="reset-twin-btn" class="button button--quiet">Reset</button>
+              <button type="button" id="browse-btn" class="button button--primary"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>Import configuration</button>
+              <input type="file" id="twin-file" accept=".json,application/json" hidden>
             </div>
-            <i class="fa-solid fa-server icon-blue"></i>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <p>Active Vulnerabilities</p>
-              <h3 id="kpi-vulns">0 Found</h3>
-            </div>
-            <i class="fa-solid fa-triangle-exclamation icon-red"></i>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <p>Overall Risk Score</p>
-              <h3>0 / 100</h3>
-            </div>
-            <i class="fa-solid fa-chart-line icon-amber"></i>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <p>Simulated Scenarios</p>
-              <h3 id="kpi-scenarios">0 Executed</h3>
-            </div>
-            <i class="fa-solid fa-diagram-project icon-emerald"></i>
-          </div>
-        </div>
-
-        <div class="dashboard-sections">
-          <div class="card-box flex-2">
-            <h3>Recent Attack Simulations</h3>
-            <ul class="simulation-list" id="recent-sims">
-              <li>
-                <div>
-                  <strong>External Reconnaissance via Port 443</strong>
-                  <span>Target: Web Server Alpha</span>
-                </div>
-                <span class="badge badge-danger">Compromised</span>
-              </li>
-              <li>
-                <div>
-                  <strong>Lateral Movement via SSH Brute-Force</strong>
-                  <span>Target: Internal DB Host</span>
-                </div>
-                <span class="badge badge-success">Blocked</span>
-              </li>
-              <li>
-                <div>
-                  <strong>Privilege Escalation (CVE-2024-XXXX)</strong>
-                  <span>Target: Gateway Router</span>
-                </div>
-                <span class="badge badge-danger">Compromised</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="card-box flex-1">
-            <h3>AI Engine Status</h3>
-            <p class="sub-text">GNN & Risk Predictions</p>
-            <div class="status-box">
-              <p>Model Status</p>
-              <strong class="text-emerald">Active & Ready</strong>
-            </div>
-            <div class="status-box mt-10">
-              <p>Ground Truth Data</p>
-              <strong class="text-blue">Synced with Cyber Engine</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. network-->
-      <section id="tab-network" class="tab-content hidden">
-        <div class="card-box">
-          <h3>Network Configuration & Digital Twin</h3>
-          <p class="sub-text">Upload a network.json file (devices, services, vulnerabilities, connections)</p>
-          <div class="upload-zone" id="upload-zone">
-            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
-            <h4>Drag & Drop Network Configuration File</h4>
-            <p>Supports structured JSON schemas</p>
-            <button type="button" class="btn-primary-sm" id="browse-btn">Browse File</button>
-            <button type="button" class="btn-secondary-sm" id="reset-twin-btn">Use project data</button>
-            <input type="file" id="twin-file" accept=".json,application/json" class="hidden">
-          </div>
-          <div id="twin-msg" class="hidden"></div>
-        </div>
-
-        <div id="twin-viewer">
-          <div class="tw-tabs">
-            <button type="button" class="tw-tab active" data-tw-tab="devices">Devices</button>
-            <button type="button" class="tw-tab" data-tw-tab="connections">Connections</button>
-            <button type="button" class="tw-tab" data-tw-tab="graph">Network Graph</button>
-            <span class="tw-meta" id="tw-meta"></span>
-          </div>
-          <div class="dashboard-sections">
-            <div class="card-box flex-2" id="tw-view"></div>
-            <div class="card-box flex-1" id="tw-detail"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2b. data pipeline-->
-      <section id="tab-pipeline" class="tab-content hidden">
-        <div class="card-box">
-          <h3>Data Pipeline Results</h3>
-          <p class="sub-text">Raw logs → clean → sessions → features. Shows the pipeline output used by the AI models.</p>
-          <div class="pl-actions">
-            <button type="button" class="btn-primary-sm" id="pl-csv-btn">Load features.csv</button>
-            <button type="button" class="btn-secondary-sm" id="pl-report-btn">Load report.json</button>
-            <button type="button" class="btn-secondary-sm" id="pl-reset-btn">Use project data</button>
-            <input type="file" id="pl-csv-file" accept=".csv,text/csv" class="hidden">
-            <input type="file" id="pl-report-file" accept=".json,application/json" class="hidden">
-          </div>
-          <div id="pl-msg" class="hidden"></div>
-        </div>
-        <div id="pl-body"></div>
-      </section>
-
-      
-<!-- 3. scenarios-->
-      <section id="tab-scenarios" class="tab-content hidden">
-        <div class="card-box">
-          <h3>Attack Scenario Management</h3>
-          <p class="sub-text">Choose an attack from the MITRE ATT&CK catalog and a target device from the digital twin</p>
-
-          <div class="form-grid">
-            <div class="input-group">
-              <label>Attack Family</label>
-              <select id="sc-family" class="custom-input"></select>
-            </div>
-            <div class="input-group">
-              <label>Attack Technique (MITRE ATT&CK)</label>
-              <select id="sc-technique" class="custom-input"></select>
-            </div>
-            <div class="input-group">
-              <label>Attacker Entry Point</label>
-              <select id="sc-attacker" class="custom-input"></select>
-            </div>
-            <div class="input-group">
-              <label>Target Asset</label>
-              <select id="sc-target" class="custom-input"></select>
-            </div>
-          </div>
-
-          <div id="sc-info" class="sc-info"></div>
-          <button type="button" class="btn-primary-sm" id="sc-run" style="margin-top: 15px;">Show Simulation</button>
-        </div>
-        <div id="sc-result"></div>
-      </section>
-
-      
-<!-- 4.  ai prediction-->
-      <section id="tab-ai" class="tab-content hidden">
-        <div class="card-box">
-          <h3>AI Attack-Success & Risk Predictions </h3>
-          <p class="sub-text">Graph Neural Network (GNN) Path Analysis</p>
-          
-          <div class="kpi-grid" style="margin-top: 15px;">
-            <div class="kpi-card">
-              <div>
-                <p>Predicted Success Rate</p>
-                <h3 class="text-red">89.2%</h3>
+          </header>
+          <div id="twin-msg" class="hidden" role="status"></div>
+          <div id="twin-viewer" class="network-studio">
+            <div class="studio-toolbar">
+              <div class="tw-tabs" aria-label="Network view">
+                <button type="button" class="tw-tab" data-tw-tab="graph"><i class="fa-solid fa-code-branch" aria-hidden="true"></i>Topology</button>
+                <button type="button" class="tw-tab" data-tw-tab="devices">Assets</button>
+                <button type="button" class="tw-tab" data-tw-tab="connections">Connections</button>
               </div>
-              <i class="fa-solid fa-triangle-exclamation icon-red"></i>
             </div>
-            <div class="kpi-card">
-              <div>
-                <p>Confidence Score</p>
-                <h3 class="text-blue">94.6%</h3>
-              </div>
-              <i class="fa-solid fa-brain icon-blue"></i>
+            <div class="network-layout">
+              <div class="network-canvas blueprint" id="tw-view"></div>
+              <aside class="asset-inspector" aria-label="Selected asset">
+                <div id="tw-detail"></div>
+                <div class="inspector-actions">
+                  <button type="button" id="asset-evidence" class="button button--secondary"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Asset evidence</button>
+                  <button type="button" id="asset-compare" class="button button--quiet">Compare access <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+              </aside>
             </div>
+            <section class="evidence-tray" aria-labelledby="linked-evidence-title">
+              <header><h2 id="linked-evidence-title">Linked evidence</h2><span id="linked-evidence-context" class="mono muted"></span></header>
+              <div id="linked-evidence"></div>
+            </section>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 5.  what if analysis-->
-      <section id="tab-whatif" class="tab-content hidden">
-        <div class="card-box">
-          <h3>What-If Security Configuration Analysis </h3>
-          <p class="sub-text">Compare network risk before and after applying security changes</p>
-          
-          <div class="dashboard-sections" style="margin-top: 15px;">
-            <div class="card-box flex-1">
-              <h4>Baseline Configuration</h4>
-              <p class="sub-text text-red">Risk Score: 78.4 / 100 (Vulnerable)</p>
-            </div>
-            <div class="card-box flex-1">
-              <h4>Modified Configuration (+ Firewall Rule)</h4>
-              <p class="sub-text text-emerald">Risk Score: 32.1 / 100 (Secure)</p>
-            </div>
-          </div>
-        </div>
-      </section>
+        <section id="tab-scenarios" class="screen hidden" aria-label="Scenarios">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / catalog</p><h1 tabindex="-1">Scenario library</h1><p class="sub-text">Browse MITRE ATT&CK entries and review recorded results for an asset.</p></div></header>
+          <div class="scenario-grid"><article class="surface"><header class="surface-heading"><h2>Catalog filters</h2></header><div class="surface-body">
+            <div class="scenario-fields"><label>Attack family <select id="sc-family"></select></label><label>Technique <select id="sc-technique"></select></label><label>Recorded source <select id="sc-attacker"></select></label><label>Target asset <select id="sc-target"></select></label></div>
+            <div class="button-row"><button type="button" id="sc-run" class="button button--primary"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Show saved result</button></div>
+          </div></article><article class="surface"><header class="surface-heading"><h2>Technique details</h2></header><div id="sc-info" class="surface-body"></div></article></div>
+          <div id="sc-result" aria-live="polite"></div>
+        </section>
 
-      <!-- 6.reports-->
-      <section id="tab-reports" class="tab-content hidden">
-        <div class="card-box text-center" style="padding: 60px;">
-          <h3>Security & Defense Recommendations Report </h3>
-          <p class="sub-text">Consolidated report containing simulation results and AI insights.</p>
-          <button class="btn-primary-sm">Generate PDF Report</button>
-        </div>
-      </section>
+        <section id="tab-evidence" class="screen hidden" aria-label="Evidence">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / evidence</p><h1 tabindex="-1">Evidence review</h1><p class="sub-text">Inspect Ground Truth, recorded paths and impact in the context of a run.</p></div><button type="button" id="evidence-import" class="button button--secondary"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Import handoff</button></header>
+          <input type="file" id="evidence-files" accept=".csv,.json" multiple hidden>
+          <div id="evidence-message" class="hidden" role="status"></div>
+          <div class="evidence-toolbar"><div class="button-row"><label>Source <select id="evidence-source"><option value="all">All records</option><option value="simulation">Simulation</option><option value="fixture">Replay fixtures</option><option value="lab">Lab marked</option><option value="recorded">Other recordings</option></select></label><label>Asset scope <select id="evidence-asset"><option value="">All assets</option></select></label></div><span class="mono muted" id="evidence-count"></span></div>
+          <div class="evidence-layout"><article class="surface"><header class="surface-heading"><h2>Recorded runs</h2></header><div id="evidence-list"></div></article><article class="surface"><header class="surface-heading"><h2>Run details</h2></header><div id="evidence-detail" class="surface-body" aria-live="polite"></div></article></div>
+        </section>
 
+        <section id="tab-whatif" class="screen hidden" aria-label="What-If">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / change review</p><h1 tabindex="-1">What-If analysis</h1><p class="sub-text">Compare configured firewall decisions from a Cyber before-and-after export.</p></div><button type="button" id="comparison-import" class="button button--secondary"><i class="fa-solid fa-file-import" aria-hidden="true"></i>Import comparison</button></header>
+          <input type="file" id="comparison-file" accept=".json,application/json" hidden>
+          <div id="comparison-message" class="hidden" role="status"></div><div id="comparison-body" aria-live="polite"></div>
+        </section>
+
+        <section id="tab-pipeline" class="screen hidden" aria-label="Data">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / datasets</p><h1 tabindex="-1">Data pipeline</h1><p class="sub-text">Inspect cleaning results, session labels and model input columns.</p></div></header>
+          <div class="data-toolbar"><div class="button-row"><button type="button" id="pl-csv-btn" class="button button--primary"><i class="fa-solid fa-table" aria-hidden="true"></i>Load features.csv</button><button type="button" id="pl-report-btn" class="button button--secondary"><i class="fa-solid fa-file-code" aria-hidden="true"></i>Load report.json</button><button type="button" id="pl-reset-btn" class="button button--quiet">Use project data</button></div>
+          <input type="file" id="pl-csv-file" accept=".csv,text/csv" hidden><input type="file" id="pl-report-file" accept=".json,application/json" hidden></div>
+          <div id="pl-msg" class="hidden" role="status"></div><div id="pl-body"></div>
+        </section>
+
+        <section id="tab-ai" class="screen hidden" aria-label="AI review">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / model outputs</p><h1 tabindex="-1">AI review</h1><p class="sub-text">Review outputs supplied by the AI team, with the source run beside each result.</p></div><button type="button" id="ai-import" class="button button--secondary"><i class="fa-solid fa-file-import" aria-hidden="true"></i>Import model outputs</button></header>
+          <input type="file" id="ai-file" accept=".json,application/json" hidden><div id="ai-message" class="hidden" role="status"></div><div id="ai-body" aria-live="polite"></div>
+        </section>
+
+        <section id="tab-reports" class="screen hidden" aria-label="Reports">
+          <header class="screen-heading"><div><p class="eyebrow">Workspace / handoff</p><h1 tabindex="-1">Reports</h1><p class="sub-text">Review what can be handed off and export a summary of the current workspace.</p></div><button type="button" id="print-report" class="button button--primary"><i class="fa-solid fa-print" aria-hidden="true"></i>Print report</button></header>
+          <div id="reports-body"></div>
+        </section>
     </main>
   </div>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

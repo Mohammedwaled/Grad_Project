@@ -1,0 +1,55 @@
+/* The same diagram palette is used in the network map and the sign-in illustration. */
+.blueprint {
+  --graph: #1a2e4b;
+  --graph-header: #1e304e;
+  --graph-outline: #53749d;
+  --graph-faint: #2e466c;
+  --graph-wash: #29496e;
+  --graph-panel: #253f65;
+  --graph-selected: #385982;
+  --graph-text: #eef5ff;
+  --graph-muted: #b2c2dc;
+  --graph-route: #8ab8fa;
+  --graph-block: #ffca86;
+  --graph-focus: #c0dbff;
+  --graph-zone: #3e5d881d;
+  --graph-icon: #ffffff12;
+  --graph-ring: #8ab8fa32;
+}
+.blueprint-grid {
+  background-color: var(--graph);
+  background-image:
+    radial-gradient(ellipse at 68% 46%, var(--graph-wash), transparent 73%),
+    linear-gradient(90deg, var(--graph-faint) 1px, transparent 1px),
+    linear-gradient(var(--graph-faint) 1px, transparent 1px);
+  background-size: auto, 26px 26px, 26px 26px;
+}
+.blueprint-device {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 5px 7px;
+  color: var(--graph-text);
+  border: 1px solid var(--graph-outline);
+  border-radius: 9px;
+  background: var(--graph-panel);
+  white-space: nowrap;
+  text-align: left;
+}
+.blueprint-device.is-active, .blueprint-device[aria-pressed="true"] {
+  border-color: var(--graph-route);
+  background: var(--graph-selected);
+  box-shadow: 0 0 0 3px var(--graph-ring);
+}
+.blueprint-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--graph-icon);
+  color: var(--graph-focus);
+  font-size: 12px;
+}
