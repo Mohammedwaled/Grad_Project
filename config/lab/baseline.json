@@ -1,0 +1,47 @@
+{
+  "$schema": "../network.schema.json",
+  "network_name": "CyberDT-Expanded-baseline",
+  "devices": [
+    {"id": "edge-01", "type": "firewall", "criticality": "high", "ports": [], "services": []},
+    {"id": "web-01", "type": "web_server", "criticality": "high", "ports": [443], "services": [{"name": "https", "port": 443, "protocol": "TCP"}]},
+    {"id": "web-02", "type": "web_server", "criticality": "medium", "ports": [443], "services": [{"name": "https", "port": 443, "protocol": "TCP"}]},
+    {"id": "app-01", "type": "application_server", "criticality": "high", "ports": [8080], "services": [{"name": "app-http", "port": 8080, "protocol": "TCP"}]},
+    {"id": "db-01", "type": "database", "criticality": "critical", "ports": [5432], "services": [{"name": "sql", "port": 5432, "protocol": "TCP"}]},
+    {"id": "dns-01", "type": "server", "criticality": "high", "ports": [53], "services": [{"name": "dns", "port": 53, "protocol": "UDP"}]},
+    {"id": "metrics-01", "type": "server", "criticality": "medium", "ports": [9090], "services": [{"name": "metrics", "port": 9090, "protocol": "TCP"}]},
+    {"id": "ops-01", "type": "workstation", "criticality": "high", "ports": [], "services": []},
+    {"id": "ws-01", "type": "workstation", "criticality": "medium", "ports": [], "services": []},
+    {"id": "ws-02", "type": "workstation", "criticality": "medium", "ports": [], "services": []}
+  ],
+  "connections": [
+    {"source": "ws-01", "target": "web-01", "port": 443, "protocol": "TCP"},
+    {"source": "ws-02", "target": "web-01", "port": 443, "protocol": "TCP"},
+    {"source": "ws-01", "target": "web-02", "port": 443, "protocol": "TCP"},
+    {"source": "ws-02", "target": "web-02", "port": 443, "protocol": "TCP"},
+    {"source": "web-01", "target": "app-01", "port": 8080, "protocol": "TCP"},
+    {"source": "web-02", "target": "app-01", "port": 8080, "protocol": "TCP"},
+    {"source": "app-01", "target": "db-01", "port": 5432, "protocol": "TCP"},
+    {"source": "ws-01", "target": "dns-01", "port": 53, "protocol": "UDP"},
+    {"source": "ws-02", "target": "dns-01", "port": 53, "protocol": "UDP"},
+    {"source": "app-01", "target": "dns-01", "port": 53, "protocol": "UDP"},
+    {"source": "ops-01", "target": "metrics-01", "port": 9090, "protocol": "TCP"},
+    {"source": "ws-02", "target": "metrics-01", "port": 9090, "protocol": "TCP"},
+    {"source": "ws-01", "target": "metrics-01", "port": 9090, "protocol": "TCP"}
+  ],
+  "firewall_rules": [
+    {"id": "LAB-001", "source": "ws-01", "destination": "web-01", "port": 443, "protocol": "TCP", "action": "ALLOW", "priority": 1},
+    {"id": "LAB-002", "source": "ws-02", "destination": "web-01", "port": 443, "protocol": "TCP", "action": "ALLOW", "priority": 2},
+    {"id": "LAB-003", "source": "ws-01", "destination": "web-02", "port": 443, "protocol": "TCP", "action": "ALLOW", "priority": 3},
+    {"id": "LAB-004", "source": "ws-02", "destination": "web-02", "port": 443, "protocol": "TCP", "action": "ALLOW", "priority": 4},
+    {"id": "LAB-005", "source": "web-01", "destination": "app-01", "port": 8080, "protocol": "TCP", "action": "ALLOW", "priority": 5},
+    {"id": "LAB-006", "source": "web-02", "destination": "app-01", "port": 8080, "protocol": "TCP", "action": "ALLOW", "priority": 6},
+    {"id": "LAB-007", "source": "app-01", "destination": "db-01", "port": 5432, "protocol": "TCP", "action": "ALLOW", "priority": 7},
+    {"id": "LAB-008", "source": "ws-01", "destination": "dns-01", "port": 53, "protocol": "UDP", "action": "ALLOW", "priority": 8},
+    {"id": "LAB-009", "source": "ws-02", "destination": "dns-01", "port": 53, "protocol": "UDP", "action": "ALLOW", "priority": 9},
+    {"id": "LAB-010", "source": "app-01", "destination": "dns-01", "port": 53, "protocol": "UDP", "action": "ALLOW", "priority": 10},
+    {"id": "LAB-011", "source": "ops-01", "destination": "metrics-01", "port": 9090, "protocol": "TCP", "action": "ALLOW", "priority": 11},
+    {"id": "LAB-012", "source": "ws-02", "destination": "metrics-01", "port": 9090, "protocol": "TCP", "action": "ALLOW", "priority": 12},
+    {"id": "LAB-013", "source": "ws-01", "destination": "metrics-01", "port": 9090, "protocol": "TCP", "action": "DENY", "priority": 13}
+  ],
+  "firewall_default_policy": "DENY"
+}
