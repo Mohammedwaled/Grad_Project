@@ -2,7 +2,40 @@
 
 Reviewed Data&Ai at 6f7956a. This folder provides a common comparison view of 299 existing sessions and 6,000 synthetic runs from the local Cyber scenario benchmark. The benchmark aggregates 360,000 simulated observations. Lab-confirmed captures contributed zero rows.
 
-## Quick start
+## Calibrated offline sessions
+
+Use this view alone for simulation experiments. The same 360,000 raw observations appear once each in 59,887 derived sessions from 6,000 parent runs. Do not concatenate views. No VM or live captures were used.
+
+```python
+import pandas as pd
+
+def table(name):
+    return pd.read_csv(f"calibrated/{name}.csv").set_index("sample_id", verify_integrity=True)
+
+X, y, w = table("features"), table("labels"), table("train_weights")
+assert X.index.equals(y.index)
+assert w.index.equals(y.index[y.split == "train"])
+# Optional for estimators without missing-value support
+X = X.fillna(table("latency_fallback"))
+# Binary example. For six classes use y.scenario and w.multiclass instead.
+X_train, target, sample_weight = X.loc[w.index], y.label.loc[w.index], w.binary
+# estimator.fit(X_train, target, sample_weight=sample_weight)
+```
+
+- `calibrated/events.csv` uses seconds from each derived session start. Join labels on sample_id and trace back with (run_id, event_index). Derived ports and offsets replace the raw flow context for this view. Do not combine them with original protocol, device, policy or timestamps as if observed together.
+- Labels describe the run. A session may contain only background activity. Keep IDs, split, labels, latency_samples and raw signal counters out of predictors. Keep sessions grouped by run. The 41,902 training sessions have separate inverse-frequency weights for each task. Use just one weighting scheme. Validation and test retain their original runs without weights.
+- Missing latency stays blank on all 41,438 originally missing observations. 681 sessions lack any measurement. The optional fallback file holds column medians from observed training sessions for model input only. Refit within each fold for cross-validation.
+- `comparison.csv` compares session statistics, including the earlier one-window-per-run baseline. Means and percentiles of latency use available session means in ms. The session counts and class mix differ across views.
+
+### Assumptions and limits
+
+Only the earliest 239 Core sessions supply joint profiles of length, port count, port endpoints, mean latency and duration. The final 60 are a chronological distribution check. They are too few for a definitive benchmark and earlier project work used the full Core. Session boundaries are simulated by sampling complete partitions. Interior ports use a synthetic service palette. Relative timing and latency ordering come from the parent block, with session-level lognormal variation. The event rate retains the Core one-second denominator floor.
+
+The scan scenario draws a high-diversity profile with assumed probability 0.85 per proposal. Other runs share a background mixture estimated from the fit proportions and relative lengths under equal event budgets. Rejecting incomplete partitions changes realized proportions. Scenario conditioning can make scans artificially easy to identify. Four attack categories lack their own Core session profiles and cannot be validated from these features. Use the data for pipeline checks and augmentation experiments. Evaluate on separately collected sessions before making accuracy claims.
+
+Rebuild into a fresh directory with `python -B calibrate.py rebuilt_sessions` (Python 3.12). Run `python -B -m unittest -v test_calibrate` to verify the published calibrated folder against raw events and labels.
+
+## Original comparison view
 
 Run from this directory after installing pandas.
 
@@ -40,7 +73,7 @@ For length-matched exploration use tables/features_matched.csv with tables/label
 | Measure | Core | Cyber full | Cyber matched |
 | --- | ---: | ---: | ---: |
 | Rows | 299 | 6,000 | 6,000 |
-| Events per row | 1–19 | 40–80 | 1–19 |
+| Events per row | 1â€“19 | 40â€“80 | 1â€“19 |
 | Mean event count | 6.43 | 60 | 6.43 |
 
 Total variation distance between the two event-count distributions fell from 1 to 0.00047. This is a dataset alignment metric. It says nothing about model accuracy.
