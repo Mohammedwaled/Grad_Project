@@ -2,6 +2,27 @@
 
 Reviewed Data&Ai at 6f7956a. This folder provides a common comparison view of 299 existing sessions and 6,000 synthetic runs from the local Cyber scenario benchmark. The benchmark aggregates 360,000 simulated observations. Lab-confirmed captures contributed zero rows.
 
+## Timing v3 for the original 360,000 events
+
+Start with [the v3 guide](timing_v3/README.md) for workload and timing analysis.
+The source is [CYBER 2161b5e](https://github.com/Mohammedwaled/Grad_Project/commit/2161b5ea0ca8eb0a047784891b6e1edea5f2d9f7).
+Run the six-class generator with seed 42, place its csv files under timing_v3 and
+run `python -B audit_timing.py` here to verify pairing and rebuild the two reports.
+
+* timing_v3/comparison.csv compares raw event times. The old_on_v3_responses row
+  restricts the old average to identical responding events. The original 318,562
+  allowed events now include 317,747 replies and 815 simulated timeouts. All 41,438
+  denials have a policy time. All 360,000 events have elapsed time.
+* timing_v3/session_timing.csv keeps the previous 59,887 session memberships to
+  quantify coverage. All 681 previously denied-only groups now have elapsed time.
+  Another 24 groups have no reply due to timeouts. Use sample_id for auditing only.
+  These are raw timing summaries grouped by old event indices. The synthetic ports
+  and offsets in calibrated/events.csv belong to a different transformation.
+* Use timing_v3/run_features.csv with timing_v3/runs.csv and its own training
+  weights for run models. Do not stack versions, mix their timing values or use
+  the old latency fallback for denied or timed-out observations. An absent response
+  is an outcome. The calibrated view remains available for Core alignment.
+
 ## Calibrated offline sessions
 
 Use this view alone for simulation experiments. The same 360,000 raw observations appear once each in 59,887 derived sessions from 6,000 parent runs. Do not concatenate views. No VM or live captures were used.
@@ -73,7 +94,7 @@ For length-matched exploration use tables/features_matched.csv with tables/label
 | Measure | Core | Cyber full | Cyber matched |
 | --- | ---: | ---: | ---: |
 | Rows | 299 | 6,000 | 6,000 |
-| Events per row | 1â€“19 | 40â€“80 | 1â€“19 |
+| Events per row | 1Ã¢â‚¬â€œ19 | 40Ã¢â‚¬â€œ80 | 1Ã¢â‚¬â€œ19 |
 | Mean event count | 6.43 | 60 | 6.43 |
 
 Total variation distance between the two event-count distributions fell from 1 to 0.00047. This is a dataset alignment metric. It says nothing about model accuracy.

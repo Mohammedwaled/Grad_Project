@@ -1,0 +1,9 @@
+metric,count,mean_ms,median_ms,p95_ms
+old_on_v3_responses,317747,6.7825,5.543,15.745
+old_response,318562,6.7863,5.546,15.754
+v3_elapsed,360000,7.5833,6.556,17.063
+v3_policy,360000,0.2753,0.25,0.505
+v3_response,317747,8.2992,7.165,17.412
+v3_response_busy,105256,11.6267,10.559,21.79
+v3_response_quiet,106218,5.4917,4.99,10.235
+v3_response_steady,106273,7.8097,7.108,14.623
