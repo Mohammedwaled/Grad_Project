@@ -1,6 +1,7 @@
 """Build the Data & AI comparison tables from the offline Cyber CSV export."""
 import argparse
 import csv
+import hashlib
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -41,6 +42,37 @@ def summarize(events):
                 duration_s=duration, event_rate=len(events) / max(duration, 1))
 
 
+def matched_lengths(core, runs):
+    """Use largest remainders to match the empirical Core counts at run scale."""
+    counts = Counter(int(row["n_events"]) for row in core)
+    if not counts or min(counts) < 1:
+        raise ValueError("Expected positive Core session lengths")
+    quotas = {size: count * len(runs) // len(core) for size, count in counts.items()}
+    ranking = sorted(counts, key=lambda size: (-(counts[size] * len(runs) % len(core)), size))
+    for size in ranking[:len(runs) - sum(quotas.values())]:
+        quotas[size] += 1
+    # Distribute each length across scenarios and splits using cumulative quotas.
+    groups = defaultdict(list)
+    for run in runs:
+        groups[run["scenario"], run["split"]].append(run["run_id"])
+    assignments = {}
+    remaining = quotas.copy()
+    total = len(runs)
+    for group in sorted(groups):
+        ids = sorted(groups[group], key=lambda key: hashlib.sha256(key.encode()).digest())
+        group_size = len(ids)
+        allocation = {size: n * len(ids) // total for size, n in remaining.items()}
+        order = sorted(remaining, key=lambda size: (-(remaining[size] * len(ids) % total), size))
+        for size in order[:len(ids) - sum(allocation.values())]:
+            allocation[size] += 1
+        for size, count in allocation.items():
+            remaining[size] -= count
+            for _ in range(count):
+                assignments[ids.pop()] = size
+        total -= group_size
+    return assignments
+
+
 def build(source, destination):
     core = list(read(DATA / "Core data" / SESSION))
     selected = list(read(DATA / "Feature Selection" / SESSION))
@@ -53,6 +85,9 @@ def build(source, destination):
         labels.append(dict(sample_id=key, source="data_ai_core", unit="session", scenario=row["scenario"],
                            label=row["label"], split="unassigned", in_lab=""))
     runs = list(read(source / "runs.csv"))
+    lengths = matched_lengths(core, runs)
+    aligned = metrics.copy()
+    windows = []
     grouped = defaultdict(list)
     for event in read(source / "events.csv"):
         grouped[event["run_id"]].append(event)
@@ -69,7 +104,17 @@ def build(source, destination):
         events = grouped[run["run_id"]]
         if sorted(int(e["event_index"]) for e in events) != list(range(1, int(run["event_count"]) + 1)):
             raise ValueError(f"Missing or repeated event in {key}")
+        events.sort(key=lambda event: int(event["event_index"]))
         metrics.append({"sample_id": key, **summarize(events)})
+        size = lengths[run["run_id"]]
+        if size > len(events):
+            raise ValueError(f"Run too short for matched window: {key}")
+        digest = hashlib.sha256(("window/" + key).encode()).digest()
+        offset = int.from_bytes(digest[:8], "big") % (len(events) - size + 1)
+        window = events[offset:offset + size]
+        aligned.append({"sample_id": key, **summarize(window)})
+        windows.append(dict(sample_id=key, run_id=run["run_id"], first_event_index=offset + 1,
+                            last_event_index=offset + size, latency_samples=sum(bool(e["latency_ms"]) for e in window)))
         labels.append(dict(sample_id=key, source=run["source_kind"], unit="run", scenario=scenario,
                            label=label, split=run["split"], in_lab="false"))
         context.append(dict(sample_id=key, policy=run["policy"], workload=run["workload"],
@@ -84,6 +129,8 @@ def build(source, destination):
         stage = Path(folder) / "tables"
         stage.mkdir()
         save(stage / "features.csv", metrics)
+        save(stage / "features_matched.csv", aligned)
+        save(stage / "window_index.csv", windows)
         save(stage / "labels.csv", labels)
         save(stage / "cyber_context.csv", context)
         save(stage / "inventory.csv", [dict(source=s, unit=u, scenario=c, split=p, rows=n)

@@ -9,7 +9,7 @@ Run from this directory after installing pandas.
 ```python
 import pandas as pd
 
-X = pd.read_csv("tables/features.csv").set_index("sample_id", verify_integrity=True)
+X = pd.read_csv("tables/features_matched.csv").set_index("sample_id", verify_integrity=True)
 y = pd.read_csv("tables/labels.csv").set_index("sample_id", verify_integrity=True)
 assert X.index.equals(y.index)
 print(pd.crosstab(y.source, y.scenario))
@@ -31,6 +31,22 @@ Core flow tables have 76 columns, reduced to 23 in Feature Selection. They conta
 
 Privilege_Escalation.csv tracks 55,471 candidate CVEs. Every candidate ID also appears in the 195,029-row risk knowledge base. Treat these as reference records. MITRE's 146 catalog rows are technique mappings. A technique can map to multiple categories or tactics. Keep flow, reference and session tables separate. Additional sources include a 2,830,743-row CIC file, 17 Parquet files, CVE extracts, logs and a zero-byte spreadsheet.
 
+## Raw events and matched windows
+
+The raw folder holds the original offline generator output, including all 360,000 events and 6,000 run labels. The label describes the parent run. Individual events and windows inherit context and may show ordinary observations. Join raw/events.csv to raw/runs.csv on run_id (many to one). Event indices start at 1. For the comparison tables, sample_id is cyber: followed by the raw run ID.
+
+For length-matched exploration use tables/features_matched.csv with tables/labels.csv. The 299 Core rows are unchanged. Each synthetic run contributes one deterministic contiguous window, using 38,597 observations in total. Length quotas follow the overall Core histogram using largest remainders, allocated across scenario and split groups. The window boundary choice uses the run key. All ten metrics are recomputed on each window. The inclusive bounds and count of available latency readings are in tables/window_index.csv. Retain parent splits. Full-run features and cyber_context describe the entire run. Never stack the two views or use full-run context to predict a window.
+
+| Measure | Core | Cyber full | Cyber matched |
+| --- | ---: | ---: | ---: |
+| Rows | 299 | 6,000 | 6,000 |
+| Events per row | 1–19 | 40–80 | 1–19 |
+| Mean event count | 6.43 | 60 | 6.43 |
+
+Total variation distance between the two event-count distributions fell from 1 to 0.00047. This is a dataset alignment metric. It says nothing about model accuracy.
+
 ## Evaluation limits
 
-Core sessions contain 1 to 19 events. Cyber runs contain 40 to 80. The ranges do not overlap. Event count alone identifies the source. Other aggregates can also reveal it. Benchmark each source separately first. For a later augmentation experiment, align observation windows and hold out independent real captures by collection group. A pooled random split cannot establish detection quality. The synthetic labels represent illustrative distributions, with no empirical validation for the four classes missing from the original session table.
+The matched view still contains source differences. Multiple ports occur in 105/299 Core sessions and 5,424/6,000 synthetic windows. Sixty windows lack latency observations. Keep missing values explicit and fit any imputation on training data only. Profiles draw flows from multiple devices and lack real session boundaries. The reference histogram uses all Core lengths. For independent evaluation, reserve separate captures before selecting a reference histogram. Compare performance with and without synthetic augmentation on the same holdout. Report per-class results. Four classes have no independent Core session examples here.
+
+Rebuild from this directory using `python build.py raw rebuilt` with a new output folder.
