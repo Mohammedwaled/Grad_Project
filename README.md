@@ -1,91 +1,100 @@
 # Cyber Digital Twin
 
-## Quick start (Windows / PowerShell)
+دليل تشغيل برانش CYBER على Windows باستخدام PowerShell. كل الأوامر بتتكتب من فولدر المشروع. نواتج التشغيل بتتولد محليًا تحت outputs.
 
-Run these from the project folder:
+## 1. تجهيز المشروع وأول تشغيل
 
-    .\run setup       # once: installs the requirements
-    .\run validate    # check config\network.json
-    .\run twin        # build the digital twin
-    .\run test        # run all tests
-    .\run graph       # export the graph from the default network configuration
-    .\run security    # export the network security state
-    .\run handoff     # export Cyber deliverables from existing logs
-    .\run replay      # export the offline scenario fixtures
-    .\run readiness   # report scenario coverage and lab markers
-    .\run generate    # generate logs, replay fixtures, and export Cyber reports
+ثبّت Python 3.12 ثم نفّذ الأوامر دي بالترتيب. ملف run.bat بيستخدم بيئة المشروع .venv تلقائيًا بعد التجهيز.
 
-`run.bat` always uses the project's `.venv`, so no activation is needed.
+| الخطوة | الكوماند | إيه اللي يطلع؟ | بيفيدنا في إيه؟ |
+| --- | --- | --- | --- |
+| تثبيت الاعتماديات | `.\run.bat setup` | فولدر .venv والاعتماديات | تجهيز المشروع أول مرة أو بعد تغيير requirements.txt |
+| التحقق من الإعدادات | `.\run.bat validate` | رسالة VALID أو تفاصيل الأخطاء | يراجع بنية config/network.json والعلاقات بين الأجهزة والخدمات والقواعد |
+| بناء التوأم الرقمي | `.\run.bat twin` | ملخص الأجهزة والاتصالات في التيرمنال | يوضح إن إعدادات الشبكة اتحولت لنموذج قابل للتحليل |
+| تشغيل الاختبارات | `.\run.bat test` | عدد الاختبارات والنتيجة OK أو تفاصيل الفشل | يراجع سلامة الكود قبل ما تعتمد على المخرجات |
 
-## Project layout
+تقدر تمرر ملف شبكة بديل لأوامر validate وtwin وgraph كوسيط بعد اسم الأمر. لو المسار فيه مسافات، حطه بين علامتي تنصيص.
 
-    config/network.json               the network description
-    config/network.schema.json        the rules (JSON Schema)
-    src/validate_config.py            stage 1 (schema) + stage 2 (relationships)
-    src/build_twin.py                 config -> graph (networkx)
-    src/attack_graph.py               export assets and firewall decisions to JSON
-    src/analysis/                     criticality, exposure, and reachability analysis
-    outputs/                          generated logs, ground truth, and reports
-    tests/                            unit tests
+## 2. تحليل الشبكة وتصدير مخرجات Cyber
 
-## Attack graph
+| الجزء | الكوماند | المخرج | استخدامه |
+| --- | --- | --- | --- |
+| خريطة الشبكة الأمنية | `.\run.bat graph` | outputs/reports/attack_graph.json | يعرض الأصول والروابط الموجّهة وقرار الفايروول لكل اتصال. راجع حالة الرابط قبل اعتباره قابلًا للوصول |
+| الحالة الأمنية | `.\run.bat security` | outputs/reports/security_state.json | يجمع نتائج قابلية الوصول والتعرّض وأهمية الأجهزة |
+| عيّنات اختبار ثابتة | `.\run.bat replay` | outputs/scenario_replay/ | يولّد سجلات اختبار Offline لثلاث فئات عشان نختبر قراءة الـCSV وتصدير الأدلة. السجلات متعلّمة بأنها ليست من اللاّب |
+| جاهزية السيناريوهات | `.\run.bat readiness` | outputs/reports/cyber_readiness.json | يوضح تغطية الفئات الخمس حسب المصدر، وعدد المسارات المسجّلة وحالات التأثير الموثّقة |
+| حزمة التسليم | `.\run.bat handoff` | outputs/handoff/ | يجمع الإعدادات والحالة الأمنية والخريطة مع Ground Truth والمسارات المسجلة وملف التأثير |
+| تشغيل العرض الكامل | `.\run.bat generate` | سجلات العرض تحت outputs، وحزمة handoff، والخريطة، والـreplay، وتقرير الجاهزية | أسرع طريق لإنتاج مخرجات نموذجية للمراجعة أو العرض. استخدمه في checkout تجريبي لو عندك سجلات مهمة تحت outputs |
 
-`run graph` writes `outputs/reports/attack_graph.json`. It can also take a
-different network configuration with `run graph path\to\network.json`.
-See [the example export](examples/attack_graph.json) for the default lab configuration.
+أمر handoff بيقرأ السجلات الموجودة. لو بتبدأ من غير سجلات، نفّذ generate الأول أو مرّر فولدر تسجيلات موجود بالأمر المخصص أدناه. ابحث عن recorded_paths.json للمسارات وimpact_records.csv للتوقيت والأثر. لما السجل ما يحددش أصل أو حساب أو خدمة متأثرة، التأثير بيتسجّل unreported. في [مثال للخريطة](examples/attack_graph.json) تقدر تستخدمه للتعرّف على شكل المخرج.
 
-The JSON has a `schema_version`, a `network_name`, and arrays of `nodes` and
-`edges`. Nodes use the same asset IDs as the Twin and include the configured
-criticality and the calculated asset criticality. Each directed edge represents
-one configured connection and carries the firewall analysis status, rule ID
-when one matched, and the reason. Consumers should check the edge's status
-before treating the connection as reachable. The graph is a snapshot of the supplied network configuration.
+### مقارنة إعدادات الفايروول What-If
 
-## Cyber handoff
-
-- `run security` writes `outputs/reports/security_state.json` with exposure findings,
-  firewall decisions, and computed asset criticality from the same Twin configuration.
-- `run handoff` validates the Ground Truth and event CSVs, then publishes a network
-  snapshot, Security State, graph, Ground Truth, recorded paths and critical nodes,
-  and an impact timeline under `outputs/handoff/`.
-- `impact_records.csv` contains timestamps and observed targets and services from the
-  logs. An event can report impact with the optional `affected_asset`,
-  `affected_account`, and `affected_service` columns. Empty evidence fields produce
-  an `unreported` status. The run's `in_lab` flag comes from Ground Truth.
-
-Run the configuration comparison from the project root.
+المثال بيقارن ملفي baseline وrestricted الموجودين على البرانش.
 
 ```powershell
-.\.venv\Scripts\python.exe src\cyber_handoff.py compare before.json after.json
+.\.venv\Scripts\python.exe src\cyber_handoff.py compare config\lab\baseline.json config\lab\restricted.json
 ```
 
-The command writes the two configuration snapshots and changes in configured
-firewall decisions to `outputs/comparison/`.
+هيطلع before_config.json وafter_config.json وsecurity_comparison.json تحت outputs/comparison/. استخدم التقرير عشان تحدد الاتصالات اللي قرارها اتغيّر بين الإعدادين. لو عندك شروط متوقعة، مرّر --expectations مع JSON مناسب للملفين. المقارنة تخرج بكود 1 لو أي شرط فشل. لو عندك تسجيلات لكل نسخة، مرّر --before-source و--after-source مع فولدر السجلات المطابق لكل إعداد.
 
-To include recorded paths and impact for both sides, pass `--before-source` and
-`--after-source` with their corresponding run output folders. Use the configuration
-associated with each recording. The folders use the same `ground_truth/`,
-`attacks/`, and `benign/` layout as `outputs/`. The command preserves the
-recordings' lab verification flags.
+## 3. تصدير السجلات وتجهيز الداتا
 
-### Offline scenario replay and coverage
+### أ. حزمة تسليم من سجلات موجودة
 
-`run replay` exports predefined synthetic outcomes for Brute Force, Privilege
-Escalation, and Lateral Movement to `outputs/scenario_replay/`. The fixture
-Ground Truth uses `fixture-replay-` run IDs and marks every run `in_lab=False`.
-The outcomes are fixed input records for checking the CSV and JSON handoff.
+فولدر التسجيلات لازم يحتوي ground_truth/ground_truth_v1.csv ومعاه سجلات الأحداث المرتبطة تحت attacks/ أو benign/. استخدم نفس run_id في Ground Truth والأحداث. المثال التالي يستخدم سجلات outputs بعد تشغيل العرض، وبيكتب CSV في فولدر جديد.
 
-`run readiness` writes `outputs/reports/cyber_readiness.json` for the five project
-scenarios. It counts fixtures, other recorded runs, runs marked `in_lab=True`
-in their source Ground Truth, and lab-marked runs with explicit impact evidence.
-It also counts runs with a recorded path. Use `cyber_scenarios.py readiness --source`
-for a custom run folder and repeat `--source` to combine folders.
+```powershell
+.\.venv\Scripts\python.exe src\data_team_export.py --source outputs --out outputs\data_team_snapshot
+```
 
-### What-If firewall checks
+**المخرج** جداول runs.csv وevents.csv وrun_features.csv لكل نوع مصدر، بالإضافة إلى coverage.csv وattack_coverage.csv. كرر --source لو هتضم فولدرات منفصلة. غيّر اسم فولدر --out لكل تصدير جديد. التفاصيل في [دليل تسليم الداتا](docs/data_team_handoff.md).
 
-Pass `--expectations examples/what_if_expectations.json` to the `compare` command
-to check configured connection decisions in both snapshots. Set each entry's
-`before` and `after` values to the intended outcomes. Supported values are
-`ALLOW`, `DENY`, `INVALID`, and `UNCONFIGURED`. The last value means the
-connection is absent from that snapshot. The command saves actual and expected
-results in the comparison report and exits with status 1 on a mismatch.
+لتصدير حزمة Cyber من تسجيلات على شبكة مختلفة، مرّر الإعداد المطابق وفولدر التسجيلات.
+
+```powershell
+.\.venv\Scripts\python.exe src\cyber_handoff.py handoff --config "path\to\network.json" --source "path\to\capture" --out outputs\capture_handoff
+```
+
+### ب. محاكاة Benign لاختبار حجم الداتا
+
+```powershell
+.\.venv\Scripts\python.exe src\benign_benchmark.py --out outputs\benign_benchmark
+```
+
+**المخرج** 72 تشغيلًا و180,000 حدث Benign محاكى بالإعدادات الافتراضية. الحزمة data_team_benchmark.zip فيها الجداول، وتفاصيل التوقيت في timing.csv، وملف خطة جمع سجلات اللاّب. استخدم --events-per-run 10 لو عايز تجربة سريعة. مفيد لاختبار قراءة الداتا والتجميع على حجم أكبر. راجع [خطة اللاّب](docs/lab_data_plan.md).
+
+### ج. محاكاة الست فئات وإصدار Timing v3
+
+```powershell
+.\.venv\Scripts\python.exe src\scenario_benchmark.py --out outputs\timing_v3_42 --seed 42
+```
+
+**المخرج** 6,000 تشغيل و360,000 حدث محاكى. افتح outputs/timing_v3_42/csv/ عشان تلاقي الأحداث، وتصنيفات التشغيل، وخصائصه، وأوزان التدريب، وملخص التوزيع. نفس الملفات متاحة مجمّعة في Cyber_Scenario_Benchmark.zip.
+
+استخدم elapsed_ms لزمن الوصول لأي نتيجة وresponse_time_ms للأحداث اللي وصل لها رد. للتدريب اربط run_features.csv مع runs.csv باستخدام run_id وطبّق الأوزان على train فقط. الأمر بيولّد محليًا. النسخة المشتركة موجودة على [Data&Ai](https://github.com/Mohammedwaled/Grad_Project/tree/Data%26Ai/Data%20and%20ai/Cyber%20Integration/timing_v3). راجع [تعريف أعمدة التوقيت](docs/scenario_benchmark.md).
+
+### لو خطوة وقفت
+
+- لو ظهرت رسالة إن .venv مش موجودة، شغّل `.\run.bat setup` من جذر المشروع.
+- لو ملف الشبكة طلع INVALID، صحّح رسائل التحقق قبل بناء الخريطة أو تصدير الحالة.
+- لو benchmark أو تصدير الداتا رفض المسار لأن المجلد موجود، استخدم اسم جديد مع --out.
+- لو تقرير التأثير أو التغطية فاضي، راجع مسار المصدر وتطابق run_id وتوفّر دليل التأثير في السجل. علامة in_lab بتوصف مصدر التسجيل، والتوليد Offline ما بيضيفش تسجيلات مقاسة من اللاّب.
+
+## فلو التشغيل
+
+```mermaid
+flowchart TD
+    A["تجهيز البيئة setup"] --> B["فحص الشبكة validate"]
+    B --> C["بناء التوأم twin"]
+    C --> D["خريطة الشبكة والحالة الأمنية"]
+    C --> E["تشغيل العرض أو استخدام سجلات موجودة"]
+    E --> F["Ground Truth والمسارات والتأثير"]
+    E --> G["تقرير تغطية السيناريوهات"]
+    F --> H["تصدير Cyber وتسليم CSV"]
+    C --> I["محاكاة Benign أو Timing v3"]
+    I --> J["CSV وخصائص وأوزان تدريب"]
+    H --> K["تجهيز وتجارب Data &amp; AI"]
+    J --> K
+    K --> L["تقييم الموديل ثم ربطه بالويب"]
+```
