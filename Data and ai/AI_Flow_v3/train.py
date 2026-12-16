@@ -50,6 +50,7 @@ def train(data_dir, model_dir, out, n_jobs):
         metadata={
             "task":"binary flow-level attack detection", "name":name,
             "feature_columns":list(FEATURES), "threshold":THRESHOLD,"seed":SEED,
+            "split_sha256": report["split_sha256"],
             "training_rows":len(y_train),"input_sha256":{k:v["sha256"] for k,v in report["sources"].items()},
             "model_parameters":model.get_params(),
             "python":platform.python_version(),"scikit_learn":sklearn.__version__,"xgboost":xgboost.__version__,
@@ -65,7 +66,7 @@ def train(data_dir, model_dir, out, n_jobs):
         "validation_metrics":validation, "fit_seconds":times,
         "train_weight_totals":{str(k):float(weights[y_train.to_numpy()==k].sum()) for k in (0,1)},
     }
-    (out/"selection.json").write_text(json.dumps(selection,indent=2)+"\n",encoding="utf-8")
+    (out/"selection.json").write_text(json.dumps(selection,indent=2)+"\n",encoding="utf-8", newline="\n")
     print(f"Selected {chosen} by validation; evaluating locked test split.",flush=True)
     evaluate_all(clean, report, model_dir, out, selection)
 

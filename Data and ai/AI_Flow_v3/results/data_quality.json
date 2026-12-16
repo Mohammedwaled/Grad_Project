@@ -73,19 +73,26 @@
   "raw_rows": 352161,
   "raw_duplicate_vector_rows_beyond_first": 189,
   "conflicting_vector_groups": 73,
+  "additional_float32_duplicates": 353,
+  "float32_duplicates_removed_by_split": {
+    "train": 169,
+    "test": 95,
+    "validation": 89
+  },
+  "split_sha256": "6ea69c188a6d1f09fcb9cde352f60b0c2c2f33b35ac95fa3505125996466152b",
   "conflicting_rows_excluded": 146,
   "conflict_rows_by_category": {
     "Benign": 73,
     "Port Scanning": 73
   },
-  "same_label_duplicate_rows_excluded": 116,
-  "clean_unique_rows": 351899,
-  "main_rows": 351863,
+  "same_label_duplicate_rows_excluded": 469,
+  "clean_unique_rows": 351546,
+  "main_rows": 351510,
   "rare_challenge_rows": 36,
   "split_counts": {
-    "train": 246304,
-    "test": 52780,
-    "validation": 52779,
+    "train": 246135,
+    "validation": 52690,
+    "test": 52685,
     "rare_challenge": 36
   },
   "split_category_counts": {
@@ -97,21 +104,21 @@
       "Web Exploitation": 0
     },
     "test": {
-      "Benign": 37472,
+      "Benign": 37377,
       "Brute Force": 1373,
       "Lateral Movement": 0,
       "Port Scanning": 13612,
       "Web Exploitation": 323
     },
     "train": {
-      "Benign": 174868,
+      "Benign": 174699,
       "Brute Force": 6405,
       "Lateral Movement": 0,
       "Port Scanning": 63522,
       "Web Exploitation": 1509
     },
     "validation": {
-      "Benign": 37472,
+      "Benign": 37383,
       "Brute Force": 1373,
       "Lateral Movement": 0,
       "Port Scanning": 13612,
@@ -124,15 +131,15 @@
       "1": 36
     },
     "test": {
-      "0": 37472,
+      "0": 37377,
       "1": 15308
     },
     "train": {
-      "0": 174868,
+      "0": 174699,
       "1": 71436
     },
     "validation": {
-      "0": 37472,
+      "0": 37383,
       "1": 15307
     }
   },
@@ -164,7 +171,7 @@
     "Attack_Subcategory",
     "is_attack"
   ],
-  "split_method": "70/15/15 stratified by original subcategory, exact vector deduplicated; seed 42",
+  "split_method": "70/15/15 stratified by subcategory after exact deduplication, seed 42. Resolve float32 duplicates in train, validation, test, challenge priority order.",
   "limitations": [
     "No capture/day/host IDs in selected CSVs; independence beyond exact duplicates cannot be established.",
     "Existing feature selection procedure not available; possible selection/source bias.",

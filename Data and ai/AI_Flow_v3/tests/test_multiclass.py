@@ -27,6 +27,8 @@ class MulticlassTests(unittest.TestCase):
             self.assertEqual(mat.sum(),len(t))
             bundle=joblib.load(ROOT/"models"/f"multiclass_{name}.joblib")
             self.assertEqual(tuple(bundle["metadata"]["classes"]),CLASSES)
+            audit = json.loads((ROOT / "results" / "data_quality.json").read_text())
+            self.assertEqual(bundle["metadata"]["split_sha256"], audit["split_sha256"])
             p=bundle["model"].predict_proba(t.loc[:,list(FEATURES)].head(5))
             np.testing.assert_allclose(p.sum(axis=1),1,rtol=1e-5)
 

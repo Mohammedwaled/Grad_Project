@@ -7,18 +7,18 @@
       "run_id": "schema-demo",
       "binary": {
         "prediction": "Normal",
-        "attack_probability": 7.873959475546144e-06,
+        "attack_probability": 7.129155164875556e-06,
         "threshold": 0.5
       },
       "multiclass": {
         "prediction": "Benign",
         "probabilities": {
-          "Benign": 0.9999953508377075,
-          "Port Scanning": 3.590189180613379e-06,
-          "Brute Force": 3.54614115849472e-07,
-          "Web Exploitation": 7.115366997823003e-07
+          "Benign": 0.9999963045120239,
+          "Port Scanning": 2.599867457320215e-06,
+          "Brute Force": 4.795097083842847e-07,
+          "Web Exploitation": 6.309272748694639e-07
         },
-        "max_probability": 0.9999953508377075
+        "max_probability": 0.9999963045120239
       },
       "models_agree_on_attack": true,
       "display_prediction": "Normal",
@@ -31,7 +31,7 @@
       "prediction": "Normal",
       "flow_id": "demo-artificial-1",
       "explanation": "Experimental internal-dataset models; no independent Cyber lab validation. Probabilities are uncalibrated. Unseen attacks may be misclassified.",
-      "confidence": 0.9999953508377075,
+      "confidence": 0.9999963045120239,
       "run_id": "schema-demo"
     }
   ]

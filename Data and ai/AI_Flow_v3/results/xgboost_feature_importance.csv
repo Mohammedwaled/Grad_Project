@@ -1,21 +1,21 @@
 feature,importance
-Total Length of Fwd Packets,0.7346677
-Flow Bytes/s,0.07878352
-Packet Length Mean,0.07296368
-Bwd Packet Length Mean,0.04274906
-Destination Port,0.027311591
-Init_Win_bytes_forward,0.007916429
-Fwd IAT Min,0.0050918744
-Total Fwd Packets,0.004433823
-Init_Win_bytes_backward,0.004240957
-Fwd Packet Length Std,0.003965617
-Bwd Packets/s,0.0035863584
-min_seg_size_forward,0.0026832526
-Fwd IAT Mean,0.002644895
-Fwd Packet Length Mean,0.002141007
-Packet Length Std,0.0019689403
-Fwd Packet Length Min,0.0018621911
-Flow IAT Max,0.0008228138
-Fwd Packet Length Max,0.0008151175
-Flow Duration,0.0007580773
-Max Packet Length,0.0005928961
+Total Length of Fwd Packets,0.7909662
+Flow Bytes/s,0.07884231
+Packet Length Mean,0.029898573
+Destination Port,0.026865099
+Bwd Packet Length Mean,0.024164725
+Init_Win_bytes_forward,0.009070478
+Packet Length Std,0.0073612663
+Fwd IAT Min,0.0043718796
+Total Fwd Packets,0.0042759273
+Init_Win_bytes_backward,0.003982983
+Bwd Packets/s,0.003687506
+Fwd Packet Length Max,0.0024725785
+Fwd Packet Length Std,0.0024567188
+Fwd IAT Mean,0.0024073594
+min_seg_size_forward,0.0021147372
+Fwd Packet Length Min,0.0019450533
+Fwd Packet Length Mean,0.0015003437
+Flow Duration,0.0014959063
+Flow IAT Max,0.001409198
+Max Packet Length,0.0007113031

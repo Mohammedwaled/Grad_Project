@@ -14,7 +14,7 @@ from sklearn.metrics import (accuracy_score,average_precision_score,balanced_acc
                              confusion_matrix,ConfusionMatrixDisplay,f1_score,precision_score,
                              recall_score,roc_auc_score)
 
-from prepare_data import ROOT, DATA, FEATURES, read_data
+from prepare_data import ROOT, DATA, FEATURES, read_data, require
 
 
 def metrics(y, p, threshold=.5):
@@ -60,8 +60,10 @@ def evaluate_all(clean, quality, model_dir, out, selection):
     for ax,name in zip(axes,("random_forest","xgboost")):
         bundle=joblib.load(model_dir/f"{name}.joblib")  # trusted local only
         model,meta=bundle["model"],bundle["metadata"]
-        assert tuple(meta["feature_columns"])==FEATURES
-        assert meta["input_sha256"]=={k:v["sha256"] for k,v in quality["sources"].items()}
+        require(tuple(meta["feature_columns"]) == FEATURES, "Model contract mismatch")
+        require(meta["input_sha256"] == {k:v["sha256"] for k,v in quality["sources"].items()},
+                "Source hashes differ from model training data")
+        require(meta.get("split_sha256") == quality["split_sha256"], "Training split mismatch")
         p=model.predict_proba(X.loc[test])[:,1]
         pred=(p>=meta["threshold"]).astype(int)
         rows=test_meta.assign(prediction=pred,attack_probability=p)
@@ -83,13 +85,13 @@ def evaluate_all(clean, quality, model_dir, out, selection):
                                display_labels=["Normal","Attack"]).plot(ax=ax,cmap="Blues",colorbar=False,values_format="d")
         ax.set_title(name.replace("_"," ").title())
         importance=pd.DataFrame({"feature":FEATURES,"importance":model.feature_importances_})
-        importance.sort_values("importance",ascending=False).to_csv(out/f"{name}_feature_importance.csv",index=False)
+        importance.sort_values("importance",ascending=False).to_csv(out/f"{name}_feature_importance.csv",index=False,lineterminator="\n")
     fig.suptitle("Flow-level internal test — not independent lab data")
     fig.savefig(out/"confusion_matrices.png",dpi=180)
     plt.close(fig)
     test_meta.to_csv(out/"test_predictions.csv.gz",index=False,compression={"method":"gzip","mtime":0})
     challenge_meta.to_csv(out/"rare_challenge_predictions.csv",index=False)
-    (out/"metrics.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (out/"metrics.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8", newline="\n")
     print(json.dumps({k:v["test"] for k,v in report["models"].items()},indent=2),flush=True)
     return report
 

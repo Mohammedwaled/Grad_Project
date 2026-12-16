@@ -1,39 +1,21 @@
 # Flow Detector v3 — Binary + Multiclass + API
 
-## عملنا إيه؟
+## النسخة الحالية
 
-- احتفظنا بالـ Binary Detector v2 (XGBoost) بدون تغيير التدريب.
-- دربنا RF وXGBoost للـ 4-class classification على نفس الـ cleaned flow rows
-  ونفس تقسيم v2: 246,304 train / 52,779 validation / 52,780 test.
-- اخترنا موديل الـ Multiclass حسب Macro F1 على validation فقط.
-- عملنا FastAPI endpoint للـ Binary وMulticlass مع validation صارم للـ 20 features.
-- لا يوجد ربط Live بالـ Lab أو Web، ودي نسخة experimental فقط.
-
-## النتائج
+أعدنا تدريب النموذجين الثنائي ومتعدد الفئات على نفس التقسيم بعد عزل التكرار عند دقة float32. استخدمنا 246,135 صف للتدريب و52,690 للتحقق و52,685 للاختبار الداخلي. تفاصيل التنظيف والنتيجة الثنائية في [دليل الموديل](README.md).
 
 | Model | Validation macro F1 | Test accuracy | Test macro F1 | Test balanced accuracy |
 |---|---:|---:|---:|---:|
-| Random Forest | 99.5492% | 99.9640% | 99.6558% | 99.6558% |
-| XGBoost | 99.7788% | 99.9659% | 99.6961% | 99.8111% |
+| Random Forest | 99.6287% | 99.9620% | 99.6162% | 99.5784% |
+| XGBoost | 99.7401% | 99.9677% | 99.7346% | 99.8118% |
 
-Selected: XGBoost. On 52,780 test rows: 52,762 correct / 18 incorrect.
-
-| Class | Correct / test rows | Recall |
-|---|---:|---:|
-| Benign | 37,462 / 37,472 | 99.973% |
-| Port Scanning | 13,607 / 13,612 | 99.963% |
-| Brute Force | 1,372 / 1,373 | 99.927% |
-| Web Exploitation | 321 / 323 | 99.381% |
-
-The binary and multiclass test sets are internal dataset partitions; they are not
-capture-independent lab tests. There are no capture IDs in the selected source.
-All 36 excluded Infiltration records were assigned Benign by both multiclass
-models. Lateral Movement and Privilege Escalation remain unsupported.
-The high scores do not establish generalization to new attacks or real networks.
+Selected XGBoost by validation macro F1. The internal test has 52,668 correct and 17 incorrect predictions.
+Both multiclass models assigned all 36 held-out Infiltration rows to Benign.
+Independent lab validation is pending. The supported categories are Benign, Port Scanning, Brute Force and Web Exploitation.
 
 ## تشغيل في VS Code
 
-Place AI_Flow_v3 under Data and ai, alongside Feature Selection (same v2 source).
+Use the AI_Flow_v3 folder shipped alongside Feature Selection.
 The trained binary and multiclass artifacts are already present.
 
 ```powershell

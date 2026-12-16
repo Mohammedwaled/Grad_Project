@@ -2,7 +2,7 @@
 
 ## المطلوب بالضبط
 
-الـ Flow Detector v2 يتعامل مع صف واحد لكل bidirectional network flow.
+الموديل الثنائي وموديل الأربع فئات في Flow Detector v3 بيتعاملوا مع صف واحد لكل bidirectional network flow.
 الـ Cyber branch الحالي (src/log_schema.py and docs/data_team_handoff.md) بيصدر
 event rows فيها run_id, timestamp, source, target, protocol, port, state, latency_ms,
 bytes وrun aggregates. ده مفيد للموديل الأول، لكنه لا يكفي لحساب الـ 20 flow columns
@@ -46,8 +46,7 @@ bytes وrun aggregates. ده مفيد للموديل الأول، لكنه لا 
 | min_seg_size_forward | Minimum forward segment size per source exporter definition |
 
 Exact column order is in feature_contract.csv. For each field verify the source
-definition/units, rather than approximating from summarized logs. This model
-does not detect individual attack classes or endpoint-only privilege changes.
+definition/units, rather than approximating from summarized logs. The API supports four flow classes. Endpoint-only privilege changes require independent evidence.
 MITRE/CVE data belong to a separate context/risk pipeline.
 
 ## Acceptance before live use

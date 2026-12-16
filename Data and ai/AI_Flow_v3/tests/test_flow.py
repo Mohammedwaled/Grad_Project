@@ -1,9 +1,12 @@
 import json
 import unittest
+from tempfile import TemporaryDirectory
+from pathlib import Path
 import numpy as np
 import pandas as pd
-from prepare_data import DATA, FEATURES, ROOT, feature_matrix, read_data
+from prepare_data import DATA, FEATURES, ROOT, feature_matrix, read_data, remove_model_duplicates
 from predict import predict
+from build_datasets import export_runs
 
 class FlowTests(unittest.TestCase):
     @classmethod
@@ -17,19 +20,54 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(self.report["raw_rows"],352161)
         self.assertEqual(self.report["conflicting_vector_groups"],73)
         self.assertEqual(len(self.conflicts),146)
-        self.assertEqual(len(self.dups),116)
-        self.assertEqual(self.report["clean_unique_rows"],351899)
+        self.assertEqual(len(self.dups),469)
+        self.assertEqual(self.report["clean_unique_rows"],351546)
+        self.assertEqual(self.report["additional_float32_duplicates"], 353)
+        self.assertEqual(self.report["main_rows"], 351510)
+        self.assertFalse(self.clean[list(FEATURES)].astype(np.float32).duplicated().any())
         self.assertTrue(self.clean.feature_fingerprint.is_unique)
         self.assertEqual(self.report["rare_challenge_rows"],36)
         self.assertFalse(self.clean.loc[self.clean.split.eq("train"),"Attack_Category"].eq("Lateral Movement").any())
 
     def test_splits_reproducible(self):
-        saved=pd.read_csv(ROOT/"results"/"split_manifest.csv.gz",dtype={"feature_fingerprint":"string"})
-        expected=self.clean.set_index(["source_file","source_row"]).split.sort_index()
-        observed=saved.set_index(["source_file","source_row"]).split.sort_index()
-        pd.testing.assert_series_equal(expected,observed)
-        self.assertEqual(len(saved),len(self.clean))
-        self.assertTrue(saved.feature_fingerprint.is_unique)
+        # Row-level files are local exports. The tracked digest locks all assignments.
+        stored = json.loads((ROOT / "results" / "data_quality.json").read_text())
+        self.assertEqual(stored["split_sha256"], self.report["split_sha256"])
+        self.assertEqual(stored["sources"], self.report["sources"])
+        self.assertEqual(stored["split_counts"], self.report["split_counts"])
+        self.assertEqual(self.report["split_counts"], {
+            "train": 246135, "validation": 52690, "test": 52685, "rare_challenge": 36
+        })
+
+    def test_float32_collision_priority_and_category_conflict(self):
+        frame = pd.DataFrame(1.0, columns=list(FEATURES), index=range(4))
+        frame["Flow Duration"] = [10.0, 10.00000001, 20.0, 20.00000001]
+        frame["Attack_Category"] = ["Benign", "Benign", "Brute Force", "Port Scanning"]
+        frame["split"] = ["test", "train", "validation", "train"]
+        kept, conflicts, duplicates = remove_model_duplicates(frame)
+        self.assertEqual(list(kept.index), [1])
+        self.assertEqual(list(conflicts.index), [2, 3])
+        self.assertEqual(list(duplicates.index), [0])
+
+    def test_cyber_run_partitions(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = export_runs(root)
+            self.assertEqual(report["events"], 360000)
+            seen = set()
+            for split, count in [("train", 4200), ("validation", 900), ("test", 900)]:
+                folder = root / "cyber_runs" / split
+                features = pd.read_csv(folder / "features.csv", index_col="run_id")
+                labels = pd.read_csv(folder / "labels.csv", index_col="run_id")
+                self.assertEqual(len(features), count)
+                self.assertTrue(features.index.equals(labels.index))
+                self.assertTrue(seen.isdisjoint(features.index))
+                seen.update(features.index)
+                self.assertEqual((folder / "weights.csv").exists(), split == "train")
+                self.assertTrue(set(features.columns).isdisjoint({
+                    "label", "scenario", "split", "auth_errors", "application_errors",
+                    "permission_changes", "peer_changes", "connection_errors"
+                }))
 
     def test_no_label_features(self):
         X=feature_matrix(self.clean.head(5))

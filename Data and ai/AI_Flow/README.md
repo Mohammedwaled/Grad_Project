@@ -1,3 +1,6 @@
+| [انتقل للإصدار الحالي وتقرير التقسيم المصحّح](../AI_Flow_v3/README.md) | إصدار v2 التاريخي للمقارنة |
+|---|---|
+
 # Flow Detector v2 — Data & AI
 
 **الحالة:** خلصنا Binary Classification تجريبية على Network Flow Data، ودربنا

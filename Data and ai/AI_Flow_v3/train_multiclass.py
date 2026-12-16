@@ -49,6 +49,8 @@ def train(data_dir: Path, model_dir: Path, results_dir: Path, n_jobs: int = 4):
     # Preserve the exact split used by v2. It is provisional because capture IDs are absent.
     if (results_dir/"data_quality.json").exists():
         binary_quality = json.loads((results_dir/"data_quality.json").read_text())
+        require(binary_quality.get("split_sha256") == quality["split_sha256"],
+                "Rebuild both detectors with the same partition")
         require({k: v["sha256"] for k, v in quality["sources"].items()} ==
                 {k: v["sha256"] for k, v in binary_quality["sources"].items()},
                 "The binary and multiclass source snapshots must agree")
@@ -82,6 +84,7 @@ def train(data_dir: Path, model_dir: Path, results_dir: Path, n_jobs: int = 4):
         metadata = {
             "task": "four-class flow classification", "name": name, "classes": list(CLASSES),
             "class_to_id": CLASS_ID, "feature_columns": list(FEATURES), "seed": SEED,
+            "split_sha256": quality["split_sha256"],
             "training_rows": int(train_mask.sum()),
             "input_sha256": {k:v["sha256"] for k,v in quality["sources"].items()},
             "python": platform.python_version(), "scikit_learn": sklearn.__version__,
@@ -98,7 +101,7 @@ def train(data_dir: Path, model_dir: Path, results_dir: Path, n_jobs: int = 4):
         "classes": list(CLASSES),
         "training_category_counts": main.loc[train_mask, "Attack_Category"].value_counts().to_dict(),
     }
-    (results_dir/"multiclass_selection.json").write_text(json.dumps(selection,indent=2)+"\n",encoding="utf-8")
+    (results_dir/"multiclass_selection.json").write_text(json.dumps(selection,indent=2)+"\n",encoding="utf-8", newline="\n")
     report = {
         "warning": "Internal dataset test; no independent capture or Cyber lab validation. Closed-set classification.",
         "selection": selection, "classes": list(CLASSES), "models": {},
@@ -128,7 +131,7 @@ def train(data_dir: Path, model_dir: Path, results_dir: Path, n_jobs: int = 4):
     fig.savefig(results_dir/"multiclass_confusion_matrices.png",dpi=180)
     plt.close(fig)
     test_rows.to_csv(results_dir/"multiclass_test_predictions.csv.gz",index=False,compression={"method":"gzip","mtime":0})
-    (results_dir/"multiclass_metrics.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (results_dir/"multiclass_metrics.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8", newline="\n")
     print(json.dumps({n:{"accuracy":m["accuracy"],"macro_f1":m["macro_f1"],
                       "balanced_accuracy":m["balanced_accuracy"],"confusion_matrix":m["confusion_matrix"]}
                       for n,m in report["models"].items()},indent=2),flush=True)

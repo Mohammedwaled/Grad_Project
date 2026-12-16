@@ -32,7 +32,7 @@ def run(data_dir, out):
     output={"warning":"Validation-only diagnostic, not a new test result or independent source validation.",
             "results":results}
     out.mkdir(parents=True,exist_ok=True)
-    (out/"validation_ablation.json").write_text(json.dumps(output,indent=2)+"\n")
+    (out/"validation_ablation.json").write_text(json.dumps(output,indent=2)+"\n", newline="\n")
     print(json.dumps(output,indent=2))
 
 if __name__=="__main__":

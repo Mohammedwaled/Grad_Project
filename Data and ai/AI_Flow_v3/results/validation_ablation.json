@@ -6,21 +6,21 @@
         "Destination Port"
       ],
       "validation": {
-        "rows": 52779,
-        "accuracy": 0.9997726368441994,
-        "balanced_accuracy": 0.9997819159513932,
-        "attack_precision": 0.9994122640893358,
+        "rows": 52690,
+        "accuracy": 0.9997532738660088,
+        "balanced_accuracy": 0.999768254983029,
+        "attack_precision": 0.9993470027425885,
         "attack_recall": 0.999804011236689,
-        "attack_f1": 0.9996080992815154,
-        "benign_recall": 0.9997598206660974,
-        "false_positive_rate": 0.00024017933390264732,
-        "macro_f1": 0.999723983452709,
-        "roc_auc": 0.999979209667641,
-        "average_precision": 0.9999408854511976,
+        "attack_f1": 0.9995754547532739,
+        "benign_recall": 0.999732498729369,
+        "false_positive_rate": 0.0002675012706310355,
+        "macro_f1": 0.999700781323319,
+        "roc_auc": 0.9999772806541527,
+        "average_precision": 0.9999355240228224,
         "confusion_matrix": [
           [
-            37463,
-            9
+            37373,
+            10
           ],
           [
             3,
@@ -36,25 +36,25 @@
         "Init_Win_bytes_forward"
       ],
       "validation": {
-        "rows": 52779,
-        "accuracy": 0.9985221394872961,
-        "balanced_accuracy": 0.99785789752566,
-        "attack_precision": 0.9986248444764586,
-        "attack_recall": 0.9962762134970928,
-        "attack_f1": 0.9974491464451567,
-        "benign_recall": 0.9994395815542272,
-        "false_positive_rate": 0.0005604184457728437,
-        "macro_f1": 0.998204434518924,
-        "roc_auc": 0.9998833849772745,
-        "average_precision": 0.9997037923920313,
+        "rows": 52690,
+        "accuracy": 0.9984627063959005,
+        "balanced_accuracy": 0.9977978154934356,
+        "attack_precision": 0.9984939759036144,
+        "attack_recall": 0.9962108839093226,
+        "attack_f1": 0.9973511233199255,
+        "benign_recall": 0.9993847470775487,
+        "false_positive_rate": 0.0006152529224513816,
+        "macro_f1": 0.9981341250481528,
+        "roc_auc": 0.9998728307312827,
+        "average_precision": 0.9996678956309214,
         "confusion_matrix": [
           [
-            37451,
-            21
+            37360,
+            23
           ],
           [
-            57,
-            15250
+            58,
+            15249
           ]
         ]
       }

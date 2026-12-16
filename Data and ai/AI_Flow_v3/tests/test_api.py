@@ -53,6 +53,14 @@ class APITests(unittest.TestCase):
             d["flows"][0]["features"]["Destination Port"]=value
             self.assertEqual(self.client.post("/v1/predict",json=d).status_code,422)
 
+    def test_invalid_integer_fields(self):
+        for key, value in [("Destination Port", 1.5), ("Init_Win_bytes_forward", -0.5),
+                           ("Init_Win_bytes_backward", 65536), ("Total Fwd Packets", 0.25)]:
+            with self.subTest(key=key):
+                d = self.payload()
+                d["flows"][0]["features"][key] = value
+                self.assertEqual(self.client.post("/v1/predict", json=d).status_code, 422)
+
     def test_duplicate_ids_and_empty_batch(self):
         d=self.payload()
         d["flows"].append(d["flows"][0].copy())

@@ -71,11 +71,16 @@ class Detector:
         # Load only controlled, trusted local assets, never a request-specified artifact.
         self.binary=joblib.load(model_dir/f"{binary}.joblib")
         self.multi=joblib.load(model_dir/f"multiclass_{multi}.joblib")
-        for bundle in (self.binary,self.multi):
-            if tuple(bundle["metadata"]["feature_columns"]) != FEATURES:
+        quality = json.loads((results_dir / "data_quality.json").read_text(encoding="utf-8"))
+        sources = {k: v["sha256"] for k, v in quality["sources"].items()}
+        for bundle in (self.binary, self.multi):
+            metadata = bundle["metadata"]
+            if tuple(metadata["feature_columns"]) != FEATURES:
                 raise ValueError("Model feature contract mismatch")
-        if self.binary["metadata"]["input_sha256"] != self.multi["metadata"]["input_sha256"]:
-            raise ValueError("Model source snapshots do not match")
+            if metadata.get("split_sha256") != quality.get("split_sha256"):
+                raise ValueError("Model data splits do not match the audit")
+            if metadata["input_sha256"] != sources:
+                raise ValueError("Model input files do not match the audit")
         if list(self.binary["model"].classes_) != [0,1]:
             raise ValueError("Invalid binary model classes")
         if tuple(self.multi["metadata"]["classes"]) != CLASSES or list(self.multi["model"].classes_) != list(range(len(CLASSES))):

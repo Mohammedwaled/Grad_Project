@@ -4,44 +4,44 @@
   "selection_rule": "highest validation balanced accuracy at fixed threshold 0.5, ROC-AUC tiebreak",
   "validation_metrics": {
     "random_forest": {
-      "rows": 52779,
-      "accuracy": 0.9996589552662991,
-      "balanced_accuracy": 0.9996245701831967,
-      "attack_precision": 0.9992815622754883,
-      "attack_recall": 0.9995426928856079,
-      "attack_f1": 0.9994121105232217,
-      "benign_recall": 0.9997064474807856,
-      "false_positive_rate": 0.0002935525192143467,
-      "macro_f1": 0.9995859591847494,
-      "roc_auc": 0.9999647505798908,
-      "average_precision": 0.9998979054348994,
+      "rows": 52690,
+      "accuracy": 0.9996773581324729,
+      "balanced_accuracy": 0.999656885537842,
+      "attack_precision": 0.9992816091954023,
+      "attack_recall": 0.9996080224733782,
+      "attack_f1": 0.9994447891831869,
+      "benign_recall": 0.9997057486023059,
+      "false_positive_rate": 0.00029425139769413905,
+      "macro_f1": 0.999608698948143,
+      "roc_auc": 0.9999721191920582,
+      "average_precision": 0.9999229879425251,
       "confusion_matrix": [
         [
-          37461,
+          37372,
           11
         ],
         [
-          7,
-          15300
+          6,
+          15301
         ]
       ]
     },
     "xgboost": {
-      "rows": 52779,
-      "accuracy": 0.9997536899145494,
-      "balanced_accuracy": 0.9998072156501798,
-      "attack_precision": 0.9992166079122601,
+      "rows": 52690,
+      "accuracy": 0.9997342949326248,
+      "balanced_accuracy": 0.9997934593802047,
+      "attack_precision": 0.9991513806384229,
       "attack_recall": 0.9999346704122297,
-      "attack_f1": 0.9995755102040816,
-      "benign_recall": 0.9996797608881298,
-      "false_positive_rate": 0.0003202391118701964,
-      "macro_f1": 0.9997010109439262,
-      "roc_auc": 0.9999851015693774,
-      "average_precision": 0.9999599257690673,
+      "attack_f1": 0.9995428720694834,
+      "benign_recall": 0.9996522483481797,
+      "false_positive_rate": 0.00034775165182034616,
+      "macro_f1": 0.9996777955606534,
+      "roc_auc": 0.9999840935744087,
+      "average_precision": 0.9999572130126405,
       "confusion_matrix": [
         [
-          37460,
-          12
+          37370,
+          13
         ],
         [
           1,
@@ -51,11 +51,11 @@
     }
   },
   "fit_seconds": {
-    "random_forest": 5.335,
-    "xgboost": 1.043
+    "random_forest": 9.755,
+    "xgboost": 5.511
   },
   "train_weight_totals": {
-    "0": 123152.0,
-    "1": 123151.99999999997
+    "0": 123067.5,
+    "1": 123067.49999999997
   }
 }
