@@ -100,7 +100,7 @@ class FlowTests(unittest.TestCase):
             self.assertEqual(len(pred["models"]),10)
             self.assertEqual(pred,predict(sample,path))
             for row in pred["models"]:
-                self.assertIn(row["prediction"],("Normal","Attack"))
+                self.assertIn(row["prediction"],("No known attack detected","Needs review","Attack"))
                 self.assertGreaterEqual(row["attack_probability"],0)
                 self.assertLessEqual(row["attack_probability"],1)
 

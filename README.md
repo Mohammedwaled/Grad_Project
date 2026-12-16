@@ -9,7 +9,8 @@
 | بيانات المحاكاة والتوقيت | [Cyber Integration/timing_v3](Data%20and%20ai/Cyber%20Integration/timing_v3) | حدث أو تشغيل حسب الملف |
 | مقارنة الجلسات | [Cyber Integration/calibrated](Data%20and%20ai/Cyber%20Integration/calibrated) | جلسة مشتقة من نفس الأحداث |
 | مراجع الداتا وتحليل المخاطر | [Core data](Data%20and%20ai/Core%20data) و[Additional data](Data%20and%20ai/Additional%20data) | حسب المصدر |
-| الإصدار السابق للمقارنة | [AI_Flow](Data%20and%20ai/AI_Flow) | نموذج v2 الثنائي ونتائجه التاريخية |
+
+[سجلات Windows الموثّقة للفئتين](Data%20and%20ai/Endpoint%20evidence/README.md) · [تقييم الحالات غير المألوفة](Data%20and%20ai/AI_Flow_v3/results/normal_review.json)
 
 ## تجهيز ملفات التيم
 

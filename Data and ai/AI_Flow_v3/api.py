@@ -13,6 +13,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from novelty import NormalProfile
 from prepare_data import FEATURES, ROOT, CLASSES, feature_matrix
 
 MAX_BATCH = 256
@@ -85,6 +86,7 @@ class Detector:
             raise ValueError("Invalid binary model classes")
         if tuple(self.multi["metadata"]["classes"]) != CLASSES or list(self.multi["model"].classes_) != list(range(len(CLASSES))):
             raise ValueError("Invalid multiclass class mapping")
+        self.profile = NormalProfile(model_dir / "normal_profile.json", quality["split_sha256"])
         self.threshold=float(self.binary["metadata"]["threshold"])
         self.binary_name=binary
         self.multiclass_name=multi
@@ -94,16 +96,21 @@ class Detector:
         bp=self.binary["model"].predict_proba(X)[:,1]
         mp=self.multi["model"].predict_proba(X)
         results, web = [], []
-        for flow, attack_probability, probabilities in zip(flows,bp,mp):
+        for flow, attack_probability, probabilities, outside in zip(flows, bp, mp, self.profile.outside(X)):
             p=float(attack_probability)
             binary="Attack" if p>=self.threshold else "Normal"
             best=int(np.argmax(probabilities))
             multiclass=CLASSES[best]
             agree=(binary=="Normal") == (multiclass=="Benign")
+            review_reason = None
             if not agree:
+                review_reason = "classifiers_disagree"
+            elif binary == "Normal" and outside:
+                review_reason = "outside_benign_reference"
+            if review_reason:
                 display="Needs review"
             elif binary=="Normal":
-                display="Normal"
+                display="No known attack detected"
             else:
                 display=multiclass
             result={
@@ -114,7 +121,8 @@ class Detector:
                     "max_probability":float(probabilities[best])},
                 "models_agree_on_attack":agree,
                 "display_prediction":display,
-                "requires_review":not agree,
+                "requires_review":bool(review_reason),
+                "review_reason":review_reason,
             }
             results.append(result)
             # Web's existing AI review import accepts a flat models list. Keep identities
@@ -122,7 +130,9 @@ class Detector:
             entry={"name":f"Flow Detector v3 / {flow.flow_id}",
                    "prediction":display, "flow_id":flow.flow_id,
                    "explanation":WARNING}
-            if agree:
+            if review_reason:
+                entry["explanation"] = review_reason + ". " + WARNING
+            else:
                 entry["confidence"]=float(probabilities[best])
             if flow.run_id is not None:
                 entry["run_id"]=flow.run_id

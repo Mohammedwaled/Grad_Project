@@ -32,6 +32,7 @@
 .\.venv\Scripts\python.exe train.py --model-dir .venv/trial/models --results-dir .venv/trial/results
 .\.venv\Scripts\python.exe train_multiclass.py --model-dir .venv/trial/models --results-dir .venv/trial/results
 .\.venv\Scripts\python.exe diagnose.py --results-dir .venv/trial/results
+.\.venv\Scripts\python.exe novelty.py --model-dir .venv/trial/models --results-dir .venv/trial/results
 ```
 
 بنحسب الأوزان على التدريب فقط. الاختيار على مجموعة التحقق حسب Balanced Accuracy للثنائي وMacro F1 للأربع فئات. اختارت التجربة XGBoost في الحالتين. الـAPI بيتحقق من توافق بصمات ملفات التدريب وتقسيماتها بين النموذجين وتقرير الجودة.
@@ -44,3 +45,7 @@
 | [XGBoost أربع فئات](results/multiclass_metrics.json) | 52,685 | 17 | 99.7346% |
 
 الثنائي أعطى 10 إنذارات خاطئة وفاتته 6 حالات. الموديلان صنّفا كل سجلات Infiltration الـ36 كحركة طبيعية. تقييم الفئتين Lateral Movement وPrivilege Escalation يحتاج بيانات جديدة موثّقة.
+
+## مراجعة الحالات غير المألوفة
+
+تعلمنا 128 مركزًا من التدريب السليم فقط بعد تحويل لوغاريتمي وضبط المقياس. حددنا حد المسافة بالمئين 99 من التحقق السليم قبل تشغيل التحدّي. عند توافق المصنّفين على Normal وتجاوز المسافة الحد، تعرض الـAPI حالة Needs review. باقي الردود السليمة تعرض No known attack detected. التفاصيل في [التقييم](results/normal_review.json). من 36 حالة Infiltration اتحوّلت 17 للمراجعة وظلت 19 دون اكتشاف. في الاختبار تحولت 373 حالة سليمة إضافية للمراجعة. المراجعة ليست تشخيصًا لنوع الهجوم.

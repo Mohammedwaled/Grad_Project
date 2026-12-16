@@ -6,6 +6,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
+from novelty import NormalProfile
 from prepare_data import FEATURES, ROOT, feature_matrix, require
 
 
@@ -18,11 +19,14 @@ def predict(frame, model_path):
     probabilities=bundle["model"].predict_proba(X)[:,1]
     ids=frame["flow_id"].astype(str) if "flow_id" in frame else [str(i) for i in range(1,len(X)+1)]
     models=[]
-    for flow_id,prob in zip(ids,probabilities):
+    profile = NormalProfile(Path(model_path).parent / "normal_profile.json", meta["split_sha256"])
+    for flow_id,prob,outside in zip(ids,probabilities,profile.outside(X)):
         attack=prob>=meta["threshold"]
+        review = bool(not attack and outside)
         models.append({"name":f"Flow Detector v3 binary ({meta['name']})","flow_id":flow_id,
-                       "prediction":"Attack" if attack else "Normal",
-                       "attack_probability":float(prob),"confidence":float(prob if attack else 1-prob),
+                       "prediction":"Attack" if attack else ("Needs review" if review else "No known attack detected"),
+                       "requires_review":review, "review_reason":"outside_benign_reference" if review else None,
+                       "attack_probability":float(prob),"confidence":None if review else float(prob if attack else 1-prob),
                        "explanation":"Experimental flow-level prediction; probability is uncalibrated. No lab validation."})
     return {"models":models}
 

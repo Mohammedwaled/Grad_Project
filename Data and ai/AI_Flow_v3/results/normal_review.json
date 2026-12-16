@@ -1,0 +1,23 @@
+{
+  "validation": {
+    "rows": 52690,
+    "agreed_normal_before": 37369,
+    "additional_review": 373,
+    "additional_benign_review": 372,
+    "remaining_agreed_normal": 36996
+  },
+  "test": {
+    "rows": 52685,
+    "agreed_normal_before": 37369,
+    "additional_review": 373,
+    "additional_benign_review": 373,
+    "remaining_agreed_normal": 36996
+  },
+  "rare_challenge": {
+    "rows": 36,
+    "agreed_normal_before": 36,
+    "additional_review": 17,
+    "additional_benign_review": 0,
+    "remaining_agreed_normal": 19
+  }
+}

@@ -39,6 +39,22 @@ class APITests(unittest.TestCase):
         self.assertAlmostEqual(sum(data["results"][0]["multiclass"]["probabilities"].values()),1,places=5)
         self.assertEqual(data,self.client.post("/v1/predict",json=self.payload()).json())
 
+    def test_rare_review_matches_published_report(self):
+        import pandas as pd
+        rare = pd.read_csv(ROOT.parent / "Feature Selection" / "Lateral_Movement.csv")
+        payload = {"flows": [{"flow_id": str(i), "features": row.to_dict()}
+                             for i, row in rare[list(FEATURES)].iterrows()]}
+        response = self.client.post("/v1/predict", json=payload)
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        report = json.loads((ROOT / "results" / "normal_review.json").read_text())["rare_challenge"]
+        self.assertEqual(sum(x["requires_review"] for x in result["results"]), report["additional_review"])
+        for row, web in zip(result["results"], result["models"], strict=True):
+            self.assertEqual(row["display_prediction"], web["prediction"])
+            if row["requires_review"]:
+                self.assertEqual(row["review_reason"], "outside_benign_reference")
+                self.assertNotIn("confidence", web)
+
     def test_missing_feature(self):
         d=self.payload()
         d["flows"][0]["features"].pop(FEATURES[0])

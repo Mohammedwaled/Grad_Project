@@ -21,17 +21,17 @@
         "max_probability": 0.9999963045120239
       },
       "models_agree_on_attack": true,
-      "display_prediction": "Normal",
-      "requires_review": false
+      "display_prediction": "Needs review",
+      "requires_review": true,
+      "review_reason": "outside_benign_reference"
     }
   ],
   "models": [
     {
       "name": "Flow Detector v3 / demo-artificial-1",
-      "prediction": "Normal",
+      "prediction": "Needs review",
       "flow_id": "demo-artificial-1",
-      "explanation": "Experimental internal-dataset models; no independent Cyber lab validation. Probabilities are uncalibrated. Unseen attacks may be misclassified.",
-      "confidence": 0.9999963045120239,
+      "explanation": "outside_benign_reference. Experimental internal-dataset models; no independent Cyber lab validation. Probabilities are uncalibrated. Unseen attacks may be misclassified.",
       "run_id": "schema-demo"
     }
   ]

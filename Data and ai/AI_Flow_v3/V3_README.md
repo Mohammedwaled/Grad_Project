@@ -49,7 +49,7 @@ Routes:
 The result includes binary classification, 4-class probabilities, an agreement
 flag, and a display prediction. If binary and multiclass disagree on attack
 versus benign, display "Needs review". Agreement does not ensure correctness.
-This is closed-set classification; no robust unknown-attack rejection is claimed.
+This is closed-set classification; unusual agreed-normal inputs are referred using the validation-calibrated normal profile (see results/normal_review.json).
 Probabilities are uncalibrated. The response also includes a models array shaped
 for the Web AI review JSON import (optional run_id retained).
 A new backend/web integration still needs an agreed flow capture and auth design.
@@ -62,6 +62,7 @@ authentication or production rate limiting.
 .\.venv\Scripts\python.exe prepare_data.py
 .\.venv\Scripts\python.exe train.py
 .\.venv\Scripts\python.exe train_multiclass.py
+.\.venv\Scripts\python.exe novelty.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
