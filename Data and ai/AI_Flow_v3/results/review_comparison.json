@@ -1,0 +1,35 @@
+{
+  "validation": {
+    "rows": 52690,
+    "normal_referrals_before": 372,
+    "normal_referrals_after": 298,
+    "total_benign_review_before": 376,
+    "total_benign_review_after": 302,
+    "review_gained": 168,
+    "review_lost": 243,
+    "review_retained": 130,
+    "both_normal_remaining": 37071
+  },
+  "test": {
+    "rows": 52685,
+    "normal_referrals_before": 373,
+    "normal_referrals_after": 308,
+    "total_benign_review_before": 378,
+    "total_benign_review_after": 313,
+    "review_gained": 172,
+    "review_lost": 237,
+    "review_retained": 136,
+    "both_normal_remaining": 37061
+  },
+  "rare_challenge": {
+    "rows": 36,
+    "normal_referrals_before": 0,
+    "normal_referrals_after": 0,
+    "total_benign_review_before": 0,
+    "total_benign_review_after": 0,
+    "review_gained": 5,
+    "review_lost": 4,
+    "review_retained": 13,
+    "both_normal_remaining": 18
+  }
+}
