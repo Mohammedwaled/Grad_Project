@@ -1,0 +1,176 @@
+{
+  "sources": {
+    "Benign.csv": {
+      "rows": 250000,
+      "sha256": "5184653fbc085c4f27565273e46873d22b851d60f41fb5d9c2feb8ea33c6c0b6",
+      "subcategory_counts": {
+        "BENIGN": 250000
+      },
+      "missing": 0,
+      "infinite": 0,
+      "window_byte_minus_one": {
+        "Init_Win_bytes_backward": 137182,
+        "Init_Win_bytes_forward": 108476
+      }
+    },
+    "Port_Scanning.csv": {
+      "rows": 90819,
+      "sha256": "b05f9da08b6f207bec070bf72a22719d024a7db369b82e5d0893a962644bd1b9",
+      "subcategory_counts": {
+        "PortScan": 90819
+      },
+      "missing": 0,
+      "infinite": 0,
+      "window_byte_minus_one": {
+        "Init_Win_bytes_backward": 64,
+        "Init_Win_bytes_forward": 7
+      }
+    },
+    "Brute_Force.csv": {
+      "rows": 9152,
+      "sha256": "c8c21db38413bbd6ae3e4466dfff8c0954d712aaa77d78582bff2c8dd1af0905",
+      "subcategory_counts": {
+        "FTP-Patator": 5933,
+        "SSH-Patator": 3219
+      },
+      "missing": 0,
+      "infinite": 0,
+      "window_byte_minus_one": {
+        "Init_Win_bytes_backward": 76,
+        "Init_Win_bytes_forward": 0
+      }
+    },
+    "Web_Exploitation.csv": {
+      "rows": 2154,
+      "sha256": "56a7b294eeaeb410590646ac980b1e82fc24b849815b0aa3b699c2a12234b356",
+      "subcategory_counts": {
+        "Web Attack - Brute Force": 1470,
+        "Web Attack - XSS": 652,
+        "Web Attack - Sql Injection": 21,
+        "Heartbleed": 11
+      },
+      "missing": 0,
+      "infinite": 0,
+      "window_byte_minus_one": {
+        "Init_Win_bytes_backward": 17,
+        "Init_Win_bytes_forward": 0
+      }
+    },
+    "Lateral_Movement.csv": {
+      "rows": 36,
+      "sha256": "e1835cb2a52edb80de5adc061eb7866278087284810691ee459853a6ecbac081",
+      "subcategory_counts": {
+        "Infiltration": 36
+      },
+      "missing": 0,
+      "infinite": 0,
+      "window_byte_minus_one": {
+        "Init_Win_bytes_backward": 3,
+        "Init_Win_bytes_forward": 0
+      }
+    }
+  },
+  "raw_rows": 352161,
+  "raw_duplicate_vector_rows_beyond_first": 189,
+  "conflicting_vector_groups": 73,
+  "conflicting_rows_excluded": 146,
+  "conflict_rows_by_category": {
+    "Benign": 73,
+    "Port Scanning": 73
+  },
+  "same_label_duplicate_rows_excluded": 116,
+  "clean_unique_rows": 351899,
+  "main_rows": 351863,
+  "rare_challenge_rows": 36,
+  "split_counts": {
+    "train": 246304,
+    "test": 52780,
+    "validation": 52779,
+    "rare_challenge": 36
+  },
+  "split_category_counts": {
+    "rare_challenge": {
+      "Benign": 0,
+      "Brute Force": 0,
+      "Lateral Movement": 36,
+      "Port Scanning": 0,
+      "Web Exploitation": 0
+    },
+    "test": {
+      "Benign": 37472,
+      "Brute Force": 1373,
+      "Lateral Movement": 0,
+      "Port Scanning": 13612,
+      "Web Exploitation": 323
+    },
+    "train": {
+      "Benign": 174868,
+      "Brute Force": 6405,
+      "Lateral Movement": 0,
+      "Port Scanning": 63522,
+      "Web Exploitation": 1509
+    },
+    "validation": {
+      "Benign": 37472,
+      "Brute Force": 1373,
+      "Lateral Movement": 0,
+      "Port Scanning": 13612,
+      "Web Exploitation": 322
+    }
+  },
+  "split_label_counts": {
+    "rare_challenge": {
+      "0": 0,
+      "1": 36
+    },
+    "test": {
+      "0": 37472,
+      "1": 15308
+    },
+    "train": {
+      "0": 174868,
+      "1": 71436
+    },
+    "validation": {
+      "0": 37472,
+      "1": 15307
+    }
+  },
+  "exact_feature_overlap_across_splits": 0,
+  "feature_columns": [
+    "Destination Port",
+    "Fwd Packet Length Mean",
+    "Total Length of Fwd Packets",
+    "Packet Length Mean",
+    "Max Packet Length",
+    "Flow Bytes/s",
+    "Fwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Flow Duration",
+    "Bwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Total Fwd Packets",
+    "Packet Length Std",
+    "Bwd Packets/s",
+    "Init_Win_bytes_forward",
+    "Fwd Packet Length Min",
+    "Fwd IAT Mean",
+    "Fwd IAT Min",
+    "Flow IAT Max",
+    "min_seg_size_forward"
+  ],
+  "label_columns_excluded": [
+    "Attack_Category",
+    "Attack_Subcategory",
+    "is_attack"
+  ],
+  "split_method": "70/15/15 stratified by original subcategory, exact vector deduplicated; seed 42",
+  "limitations": [
+    "No capture/day/host IDs in selected CSVs; independence beyond exact duplicates cannot be established.",
+    "Existing feature selection procedure not available; possible selection/source bias.",
+    "Lateral Movement is 36 Infiltration records; challenge only, mapping not validated.",
+    "Web Exploitation includes Web Attack - Brute Force; retain original mapping for audit.",
+    "CVE/privilege candidate tables and synthetic run-level data not mixed into flow records.",
+    "Initial window byte value -1 retained as the source sentinel, not silently set to zero."
+  ]
+}
