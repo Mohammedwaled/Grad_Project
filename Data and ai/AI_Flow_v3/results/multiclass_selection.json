@@ -1,0 +1,166 @@
+{
+  "selected_model": "xgboost",
+  "selection_rule": "maximum validation macro F1; balanced accuracy tiebreak; locked model before test",
+  "validation_metrics": {
+    "random_forest": {
+      "rows": 52779,
+      "accuracy": 0.999621061406999,
+      "balanced_accuracy": 0.9952365173331839,
+      "macro_f1": 0.9954919940296633,
+      "weighted_f1": 0.9996209043195391,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9998131639353013,
+          "recall": 0.999653074295474,
+          "f1-score": 0.999733112706504,
+          "support": 37472.0
+        },
+        "Port Scanning": {
+          "precision": 0.9994859744455867,
+          "recall": 0.9999265354099324,
+          "f1-score": 0.9997062063900111,
+          "support": 13612.0
+        },
+        "Brute Force": {
+          "precision": 0.9992721979621543,
+          "recall": 1.0,
+          "f1-score": 0.9996359665089188,
+          "support": 1373.0
+        },
+        "Web Exploitation": {
+          "precision": 0.9844236760124611,
+          "recall": 0.9813664596273292,
+          "f1-score": 0.9828926905132193,
+          "support": 322.0
+        },
+        "accuracy": 0.999621061406999,
+        "macro avg": {
+          "precision": 0.9957487530888759,
+          "recall": 0.9952365173331839,
+          "f1-score": 0.9954919940296633,
+          "support": 52779.0
+        },
+        "weighted avg": {
+          "precision": 0.9996208172685156,
+          "recall": 0.999621061406999,
+          "f1-score": 0.9996209043195391,
+          "support": 52779.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          37459,
+          7,
+          1,
+          5
+        ],
+        [
+          1,
+          13611,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1373,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          316
+        ]
+      ]
+    },
+    "xgboost": {
+      "rows": 52779,
+      "accuracy": 0.9997536899145494,
+      "balanced_accuracy": 0.9991435427065045,
+      "macro_f1": 0.9977875972919885,
+      "weighted_f1": 0.9997539177819742,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9999733055711273,
+          "recall": 0.9996797608881298,
+          "f1-score": 0.9998265116837708,
+          "support": 37472.0
+        },
+        "Port Scanning": {
+          "precision": 0.9995594066676458,
+          "recall": 1.0,
+          "f1-score": 0.9997796547925083,
+          "support": 13612.0
+        },
+        "Brute Force": {
+          "precision": 0.9985454545454545,
+          "recall": 1.0,
+          "f1-score": 0.9992721979621543,
+          "support": 1373.0
+        },
+        "Web Exploitation": {
+          "precision": 0.9876923076923076,
+          "recall": 0.9968944099378882,
+          "f1-score": 0.9922720247295209,
+          "support": 322.0
+        },
+        "accuracy": 0.9997536899145494,
+        "macro avg": {
+          "precision": 0.9964426186191339,
+          "recall": 0.9991435427065045,
+          "f1-score": 0.9977875972919885,
+          "support": 52779.0
+        },
+        "weighted avg": {
+          "precision": 0.9997544891356241,
+          "recall": 0.9997536899145494,
+          "f1-score": 0.9997539177819742,
+          "support": 52779.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          37460,
+          6,
+          2,
+          4
+        ],
+        [
+          0,
+          13612,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1373,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          321
+        ]
+      ]
+    }
+  },
+  "fit_seconds": {
+    "random_forest": 5.097,
+    "xgboost": 3.602
+  },
+  "classes": [
+    "Benign",
+    "Port Scanning",
+    "Brute Force",
+    "Web Exploitation"
+  ],
+  "training_category_counts": {
+    "Benign": 174868,
+    "Port Scanning": 63522,
+    "Brute Force": 6405,
+    "Web Exploitation": 1509
+  }
+}

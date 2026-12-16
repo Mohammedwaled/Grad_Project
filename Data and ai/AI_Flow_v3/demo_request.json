@@ -1,0 +1,30 @@
+{
+  "flows": [
+    {
+      "flow_id": "demo-artificial-1",
+      "run_id": "schema-demo",
+      "features": {
+        "Destination Port": 443.0,
+        "Fwd Packet Length Mean": 0.0,
+        "Total Length of Fwd Packets": 0.0,
+        "Packet Length Mean": 0.0,
+        "Max Packet Length": 0.0,
+        "Flow Bytes/s": 0.0,
+        "Fwd Packet Length Max": 0.0,
+        "Init_Win_bytes_backward": -1.0,
+        "Flow Duration": 0.0,
+        "Bwd Packet Length Mean": 0.0,
+        "Fwd Packet Length Std": 0.0,
+        "Total Fwd Packets": 1.0,
+        "Packet Length Std": 0.0,
+        "Bwd Packets/s": 0.0,
+        "Init_Win_bytes_forward": -1.0,
+        "Fwd Packet Length Min": 0.0,
+        "Fwd IAT Mean": 0.0,
+        "Fwd IAT Min": 0.0,
+        "Flow IAT Max": 0.0,
+        "min_seg_size_forward": 0.0
+      }
+    }
+  ]
+}

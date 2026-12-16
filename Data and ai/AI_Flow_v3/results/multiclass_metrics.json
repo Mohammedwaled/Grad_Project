@@ -1,0 +1,344 @@
+{
+  "warning": "Internal dataset test; no independent capture or Cyber lab validation. Closed-set classification.",
+  "selection": {
+    "selected_model": "xgboost",
+    "selection_rule": "maximum validation macro F1; balanced accuracy tiebreak; locked model before test",
+    "validation_metrics": {
+      "random_forest": {
+        "rows": 52779,
+        "accuracy": 0.999621061406999,
+        "balanced_accuracy": 0.9952365173331839,
+        "macro_f1": 0.9954919940296633,
+        "weighted_f1": 0.9996209043195391,
+        "per_class": {
+          "Benign": {
+            "precision": 0.9998131639353013,
+            "recall": 0.999653074295474,
+            "f1-score": 0.999733112706504,
+            "support": 37472.0
+          },
+          "Port Scanning": {
+            "precision": 0.9994859744455867,
+            "recall": 0.9999265354099324,
+            "f1-score": 0.9997062063900111,
+            "support": 13612.0
+          },
+          "Brute Force": {
+            "precision": 0.9992721979621543,
+            "recall": 1.0,
+            "f1-score": 0.9996359665089188,
+            "support": 1373.0
+          },
+          "Web Exploitation": {
+            "precision": 0.9844236760124611,
+            "recall": 0.9813664596273292,
+            "f1-score": 0.9828926905132193,
+            "support": 322.0
+          },
+          "accuracy": 0.999621061406999,
+          "macro avg": {
+            "precision": 0.9957487530888759,
+            "recall": 0.9952365173331839,
+            "f1-score": 0.9954919940296633,
+            "support": 52779.0
+          },
+          "weighted avg": {
+            "precision": 0.9996208172685156,
+            "recall": 0.999621061406999,
+            "f1-score": 0.9996209043195391,
+            "support": 52779.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            37459,
+            7,
+            1,
+            5
+          ],
+          [
+            1,
+            13611,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1373,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            316
+          ]
+        ]
+      },
+      "xgboost": {
+        "rows": 52779,
+        "accuracy": 0.9997536899145494,
+        "balanced_accuracy": 0.9991435427065045,
+        "macro_f1": 0.9977875972919885,
+        "weighted_f1": 0.9997539177819742,
+        "per_class": {
+          "Benign": {
+            "precision": 0.9999733055711273,
+            "recall": 0.9996797608881298,
+            "f1-score": 0.9998265116837708,
+            "support": 37472.0
+          },
+          "Port Scanning": {
+            "precision": 0.9995594066676458,
+            "recall": 1.0,
+            "f1-score": 0.9997796547925083,
+            "support": 13612.0
+          },
+          "Brute Force": {
+            "precision": 0.9985454545454545,
+            "recall": 1.0,
+            "f1-score": 0.9992721979621543,
+            "support": 1373.0
+          },
+          "Web Exploitation": {
+            "precision": 0.9876923076923076,
+            "recall": 0.9968944099378882,
+            "f1-score": 0.9922720247295209,
+            "support": 322.0
+          },
+          "accuracy": 0.9997536899145494,
+          "macro avg": {
+            "precision": 0.9964426186191339,
+            "recall": 0.9991435427065045,
+            "f1-score": 0.9977875972919885,
+            "support": 52779.0
+          },
+          "weighted avg": {
+            "precision": 0.9997544891356241,
+            "recall": 0.9997536899145494,
+            "f1-score": 0.9997539177819742,
+            "support": 52779.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            37460,
+            6,
+            2,
+            4
+          ],
+          [
+            0,
+            13612,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1373,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            321
+          ]
+        ]
+      }
+    },
+    "fit_seconds": {
+      "random_forest": 5.097,
+      "xgboost": 3.602
+    },
+    "classes": [
+      "Benign",
+      "Port Scanning",
+      "Brute Force",
+      "Web Exploitation"
+    ],
+    "training_category_counts": {
+      "Benign": 174868,
+      "Port Scanning": 63522,
+      "Brute Force": 6405,
+      "Web Exploitation": 1509
+    }
+  },
+  "classes": [
+    "Benign",
+    "Port Scanning",
+    "Brute Force",
+    "Web Exploitation"
+  ],
+  "models": {
+    "random_forest": {
+      "rows": 52780,
+      "accuracy": 0.9996400151572565,
+      "balanced_accuracy": 0.996558371667527,
+      "macro_f1": 0.996558371667527,
+      "weighted_f1": 0.9996400151572565,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9997865072587532,
+          "recall": 0.9997865072587532,
+          "f1-score": 0.9997865072587532,
+          "support": 37472.0
+        },
+        "Port Scanning": {
+          "precision": 0.9995592124595944,
+          "recall": 0.9995592124595944,
+          "f1-score": 0.9995592124595944,
+          "support": 13612.0
+        },
+        "Brute Force": {
+          "precision": 0.9992716678805535,
+          "recall": 0.9992716678805535,
+          "f1-score": 0.9992716678805535,
+          "support": 1373.0
+        },
+        "Web Exploitation": {
+          "precision": 0.9876160990712074,
+          "recall": 0.9876160990712074,
+          "f1-score": 0.9876160990712074,
+          "support": 323.0
+        },
+        "accuracy": 0.9996400151572565,
+        "macro avg": {
+          "precision": 0.996558371667527,
+          "recall": 0.996558371667527,
+          "f1-score": 0.996558371667527,
+          "support": 52780.0
+        },
+        "weighted avg": {
+          "precision": 0.9996400151572565,
+          "recall": 0.9996400151572565,
+          "f1-score": 0.9996400151572565,
+          "support": 52780.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          37464,
+          6,
+          1,
+          1
+        ],
+        [
+          4,
+          13606,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1372,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          319
+        ]
+      ],
+      "rare_challenge_predictions": {
+        "Benign": 36,
+        "Port Scanning": 0,
+        "Brute Force": 0,
+        "Web Exploitation": 0
+      },
+      "rare_challenge_warning": "36 Infiltration flows, unsupported label; assignments are not valid attack-type predictions."
+    },
+    "xgboost": {
+      "rows": 52780,
+      "accuracy": 0.9996589617279272,
+      "balanced_accuracy": 0.9981113821348152,
+      "macro_f1": 0.9969612313939555,
+      "weighted_f1": 0.9996592671293042,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9998665492299891,
+          "recall": 0.9997331340734416,
+          "f1-score": 0.9997998372009235,
+          "support": 37472.0
+        },
+        "Port Scanning": {
+          "precision": 0.9994858234170707,
+          "recall": 0.9996326770496621,
+          "f1-score": 0.9995592448394917,
+          "support": 13612.0
+        },
+        "Brute Force": {
+          "precision": 0.9992716678805535,
+          "recall": 0.9992716678805535,
+          "f1-score": 0.9992716678805535,
+          "support": 1373.0
+        },
+        "Web Exploitation": {
+          "precision": 0.9846625766871165,
+          "recall": 0.9938080495356038,
+          "f1-score": 0.9892141756548536,
+          "support": 323.0
+        },
+        "accuracy": 0.9996589617279272,
+        "macro avg": {
+          "precision": 0.9958216543036825,
+          "recall": 0.9981113821348152,
+          "f1-score": 0.9969612313939555,
+          "support": 52780.0
+        },
+        "weighted avg": {
+          "precision": 0.999659840344245,
+          "recall": 0.9996589617279272,
+          "f1-score": 0.9996592671293042,
+          "support": 52780.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          37462,
+          7,
+          1,
+          2
+        ],
+        [
+          3,
+          13607,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1372,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          321
+        ]
+      ],
+      "rare_challenge_predictions": {
+        "Benign": 36,
+        "Port Scanning": 0,
+        "Brute Force": 0,
+        "Web Exploitation": 0
+      },
+      "rare_challenge_warning": "36 Infiltration flows, unsupported label; assignments are not valid attack-type predictions."
+    }
+  },
+  "split_counts": {
+    "train": 246304,
+    "test": 52780,
+    "validation": 52779
+  },
+  "excluded_unsupported_classes": [
+    "Lateral Movement (36 Infiltration records)",
+    "Privilege Escalation (no attack flows)"
+  ]
+}
