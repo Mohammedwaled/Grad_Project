@@ -10,3 +10,7 @@
 اربط `events.csv` مع `sources.csv` باستخدام `source_id`. الرقم `source_event` هو ترتيب المشاهدة في ملف المصدر. يتضمن التسليم الوقت والقناة ومزوّد السجل ورقم الحدث ورقم التسجيل وبصمة الجهاز حيث تتاح. راجع رابط المصدر والـSHA-256 عند المقارنة. يمكن إعادة إنتاج الملفات باستخدام `python import_splunk.py` من هذا المجلد.
 
 التصنيف موثق على مستوى سيناريو الملف. قد يحتوي السيناريو حركة عادية أو أكثر من تسجيل لنفس الحدث. عدد الصفوف يمثل مشاهدات، ولا يمثل عدد هجمات مستقلة. استخدم هذه السجلات لاستكشاف أدلة المضيف وربطها بتسجيلاتها قبل بناء مصنف للأحداث. تجهيز مصنف مُقيّم يتطلب أيضًا عينات سليمة مماثلة وتسجيلات اختبار مستقلة. تظل سجلات المضيف خارج تدريب موديل الـ20 خاصية للـFlows.
+
+## Behavioral review export
+
+From this directory run `python build_review.py review.csv` with internet access and a new local output path. Each row retains its manifest source ID and one-based XML event index. Empty CSV fields mean missing or pending. Local versioned heuristics flag remote interactive logons and selected elevation-related parent/child process pairs for human review. Unmatched events remain unlabeled. The tool preserves raw command lines as evidence; user_alias pseudonymizes only its own column. Treat CSV values as text when importing into spreadsheet software.

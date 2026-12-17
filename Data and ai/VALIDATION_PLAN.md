@@ -25,8 +25,15 @@
 |---|---|---|---|---|
 | | | | | |
 
-| الخطوة | البداية UTC | النهاية UTC | المصدر والهدف | الملاحظة المؤكدة | مرجع PCAP / Flow | مرجع سجل Windows |
+| الخطوة | البداية UTC | النهاية UTC | المصدر والهدف | الملاحظة المؤكدة | مرجع PCAP / Flow (5-tuple + FirstPacket_UTC) | مرجع سجل Windows |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
 دوّنوا البداية والنهاية بالثانية على الأقل واحتفظوا بالدقة الأصلية عند توفرها. اختاروا نافذة الربط بناءً على الانحراف المقاس ودقة التسجيل. التسليم المقبول مثال يمكن تتبعه من عقدة في الـTwin إلى سجل الشبكة وحدث الجهاز من نفس التجربة، مع توضيح أي تطابق ملتبس. توالي التنبيهات يبرر الاشتباه؛ تأكيد الانتقال بين جهازين يحتاج دليلًا عليه.
+
+### Capture and correlation checklist
+
+- Candidate external source: [CSE-CIC-IDS2018](https://www.unb.ca/cic/datasets/ids-2018.html). Record the capture day, raw PCAP hash, labels and training provenance before accepting independence. Re-extracting an existing training capture with a different tool does not create a new test. A fresh paired Windows lab capture can serve both evaluations if its labels, classes and feature definitions are verified.
+- Record capture hash, frame number, source IP and port, destination IP and port, protocol and first-packet UTC. For protocols without ports record null. Ports can be reused, NAT can translate endpoints, and timeouts can split connections. Retain ambiguous matches for review.
+- Enable Sysmon network connection logging and confirm a known benign connection appears before collection. Match event 3 to the observed tuple within the measured clock window, then join event 1 by host and ProcessGuid. Store provider, channel and record ID for both. [Microsoft Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- Generate the endpoint review CSV from pinned sources using the [export instructions](Endpoint%20evidence/README.md).
