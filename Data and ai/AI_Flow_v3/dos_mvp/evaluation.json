@@ -1,0 +1,203 @@
+{
+  "DoS_training_sources": "Source_File                           Label           \nWednesday-workingHours.pcap_ISCX.csv  DoS GoldenEye       8000\n                                      DoS Hulk            8000\n                                      DoS Slowhttptest    5228\n                                      DoS slowloris       5009",
+  "internal_regression": {
+    "old_binary": {
+      "Benign": {
+        "n": 37377,
+        "as_attack": 10,
+        "as_benign": 37367,
+        "as_DoS": 0,
+        "correct_label": 37367
+      },
+      "Brute Force": {
+        "n": 1373,
+        "as_attack": 1373,
+        "as_benign": 0,
+        "as_DoS": 0,
+        "correct_label": 0
+      },
+      "Port Scanning": {
+        "n": 13612,
+        "as_attack": 13610,
+        "as_benign": 2,
+        "as_DoS": 0,
+        "correct_label": 0
+      },
+      "Web Exploitation": {
+        "n": 323,
+        "as_attack": 319,
+        "as_benign": 4,
+        "as_DoS": 0,
+        "correct_label": 0
+      }
+    },
+    "old_multiclass": {
+      "Benign": {
+        "n": 37377,
+        "as_attack": 9,
+        "as_benign": 37368,
+        "as_DoS": 0,
+        "correct_label": 37368
+      },
+      "Brute Force": {
+        "n": 1373,
+        "as_attack": 1373,
+        "as_benign": 0,
+        "as_DoS": 0,
+        "correct_label": 1372
+      },
+      "Port Scanning": {
+        "n": 13612,
+        "as_attack": 13609,
+        "as_benign": 3,
+        "as_DoS": 0,
+        "correct_label": 13607
+      },
+      "Web Exploitation": {
+        "n": 323,
+        "as_attack": 321,
+        "as_benign": 2,
+        "as_DoS": 0,
+        "correct_label": 321
+      }
+    },
+    "new_multiclass": {
+      "Benign": {
+        "n": 37377,
+        "as_attack": 22,
+        "as_benign": 37355,
+        "as_DoS": 10,
+        "correct_label": 37355
+      },
+      "Brute Force": {
+        "n": 1373,
+        "as_attack": 1373,
+        "as_benign": 0,
+        "as_DoS": 0,
+        "correct_label": 1372
+      },
+      "Port Scanning": {
+        "n": 13612,
+        "as_attack": 13611,
+        "as_benign": 1,
+        "as_DoS": 4,
+        "correct_label": 13605
+      },
+      "Web Exploitation": {
+        "n": 323,
+        "as_attack": 323,
+        "as_benign": 0,
+        "as_DoS": 1,
+        "correct_label": 322
+      }
+    }
+  },
+  "external_raw_labels": {
+    "Benign": 22356,
+    "FTP-BruteForce": 2196,
+    "SSH-Bruteforce": 1376,
+    "DoS attacks-GoldenEye": 542,
+    "Brute Force -Web": 213
+  },
+  "rate_consistency_fraction": {
+    "Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv.header": 1.0,
+    "Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv.header": 1.0,
+    "Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv.header": 1.0
+  },
+  "supported_before_validation": 26683,
+  "valid": 26575,
+  "after_overlap_filter": 26543,
+  "external": {
+    "old_binary": {
+      "Benign": {
+        "n": 21281,
+        "as_attack": 401,
+        "as_benign": 20880,
+        "as_DoS": 0,
+        "correct_label": 20880
+      },
+      "Brute Force": {
+        "n": 738,
+        "as_attack": 491,
+        "as_benign": 247,
+        "as_DoS": 0,
+        "correct_label": 0
+      },
+      "DoS": {
+        "n": 542,
+        "as_attack": 0,
+        "as_benign": 542,
+        "as_DoS": 0,
+        "correct_label": 0
+      },
+      "Web Exploitation": {
+        "n": 197,
+        "as_attack": 0,
+        "as_benign": 197,
+        "as_DoS": 0,
+        "correct_label": 0
+      }
+    },
+    "old_multiclass": {
+      "Benign": {
+        "n": 21281,
+        "as_attack": 45,
+        "as_benign": 21236,
+        "as_DoS": 0,
+        "correct_label": 21236
+      },
+      "Brute Force": {
+        "n": 738,
+        "as_attack": 706,
+        "as_benign": 32,
+        "as_DoS": 0,
+        "correct_label": 706
+      },
+      "DoS": {
+        "n": 542,
+        "as_attack": 0,
+        "as_benign": 542,
+        "as_DoS": 0,
+        "correct_label": 0
+      },
+      "Web Exploitation": {
+        "n": 197,
+        "as_attack": 0,
+        "as_benign": 197,
+        "as_DoS": 0,
+        "correct_label": 0
+      }
+    },
+    "new_multiclass": {
+      "Benign": {
+        "n": 21281,
+        "as_attack": 46,
+        "as_benign": 21235,
+        "as_DoS": 7,
+        "correct_label": 21235
+      },
+      "Brute Force": {
+        "n": 738,
+        "as_attack": 435,
+        "as_benign": 303,
+        "as_DoS": 0,
+        "correct_label": 435
+      },
+      "DoS": {
+        "n": 542,
+        "as_attack": 0,
+        "as_benign": 542,
+        "as_DoS": 0,
+        "correct_label": 0
+      },
+      "Web Exploitation": {
+        "n": 197,
+        "as_attack": 1,
+        "as_benign": 196,
+        "as_DoS": 0,
+        "correct_label": 1
+      }
+    }
+  },
+  "evaluated_days": "day                   Label                \nThursday-15-02-2018   Benign                   7991\n                      DoS attacks-GoldenEye     542\nThursday-22-02-2018   Benign                   7862\n                      Brute Force -Web          197\nWednesday-14-02-2018  Benign                   5428\n                      FTP-BruteForce             32\n                      SSH-Bruteforce            706"
+}

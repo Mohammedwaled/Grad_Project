@@ -1,0 +1,41 @@
+,min,median,max,source
+Destination Port,0.0,80.0,65534.0,training
+Fwd Packet Length Mean,0.0,38.0,3696.175,training
+Total Length of Fwd Packets,0.0,68.0,1177247.0,training
+Packet Length Mean,0.0,61.4,2295.72,training
+Max Packet Length,0.0,98.0,23360.0,training
+Flow Bytes/s,0.0,4289.284319,2071000000.0,training
+Fwd Packet Length Max,0.0,41.0,23360.0,training
+Init_Win_bytes_backward,-1.0,-1.0,65535.0,training
+Flow Duration,0.0,38537.0,119999980.0,training
+Bwd Packet Length Mean,0.0,83.0,3706.2,training
+Fwd Packet Length Std,0.0,0.0,5796.50069,training
+Total Fwd Packets,1.0,2.0,199565.0,training
+Packet Length Std,0.0,30.67246322,4380.487987,training
+Bwd Packets/s,0.0,25.22431624,2000000.0,training
+Init_Win_bytes_forward,-1.0,122.0,65535.0,training
+Fwd Packet Length Min,0.0,6.0,1983.0,training
+Fwd IAT Mean,0.0,4.0,120000000.0,training
+Fwd IAT Min,0.0,3.0,120000000.0,training
+Flow IAT Max,0.0,31522.0,120000000.0,training
+min_seg_size_forward,0.0,20.0,93.0,training
+Destination Port,0.0,80.0,65484.0,external
+Fwd Packet Length Mean,0.0,38.0,1292.1333333333,external
+Total Length of Fwd Packets,0.0,47.0,43443.0,external
+Packet Length Mean,0.0,56.3333333333,1380.3542345277,external
+Max Packet Length,0.0,109.0,1968.0,external
+Flow Bytes/s,0.0,1119.5902029088,95000000.0,external
+Fwd Packet Length Max,0.0,43.0,1968.0,external
+Init_Win_bytes_backward,-1.0,-1.0,65535.0,external
+Flow Duration,1.0,56408.0,119999851.0,external
+Bwd Packet Length Mean,0.0,73.0,1457.897274393,external
+Fwd Packet Length Std,0.0,0.0,815.2185800958,external
+Total Fwd Packets,1.0,2.0,3388.0,external
+Packet Length Std,0.0,35.2183664206,727.5350194178,external
+Bwd Packets/s,0.0,4.9264862681,2000000.0,external
+Init_Win_bytes_forward,-1.0,258.0,65535.0,external
+Fwd Packet Length Min,0.0,0.0,860.0,external
+Fwd IAT Mean,0.0,20652.0,119038289.0,external
+Fwd IAT Min,0.0,44.0,119038289.0,external
+Flow IAT Max,1.0,39921.0,119038289.0,external
+min_seg_size_forward,0.0,20.0,40.0,external
