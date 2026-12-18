@@ -52,7 +52,17 @@ def run(sample):
     dos=dos[~dos.key.isin(old_keys)].drop_duplicates('key')
     old_keys.update(dos.key)
     # Cap each subtype before fitting so Hulk does not dominate the target.
-    dos=pd.concat([g.sample(min(len(g),8000),random_state=42) for _,g in dos.groupby('Label')])
+    # Keep a locked holdout from every DoS subtype. Only the fit portion is added
+    # to training, so the subtype check below is not an in-sample score.
+    dos_parts=[]
+    dos_holdout=[]
+    for _, group in dos.groupby('Label'):
+        group=group.sample(frac=1,random_state=42)
+        cut=max(1,int(len(group)*.2))
+        dos_holdout.append(group.iloc[:cut])
+        dos_parts.append(group.iloc[cut:].head(8000))
+    dos_holdout=pd.concat(dos_holdout,ignore_index=True)
+    dos=pd.concat(dos_parts,ignore_index=True)
     result['DoS_training_sources']=dos.groupby(['Source_File','Label']).size().to_string()
     train=pd.concat([train,dos.assign(**{'class':'DoS'})],ignore_index=True)
     baseline=joblib.load(ROOT/'models/multiclass_xgboost.joblib')['model']
@@ -90,6 +100,8 @@ def run(sample):
         stats['source']=source;sanity.append(stats)
     pd.concat(sanity).to_csv(HERE/'benign_feature_ranges.csv')
     result['external']=compare(ext)
+    holdout=dos_holdout.drop(columns=['key'],errors='ignore').assign(**{'class':'DoS'})
+    result['dos_locked_holdout']=compare(holdout)
     result['evaluated_days']=ext.groupby(['day','Label']).size().to_string()
     (HERE/'evaluation.json').write_text(json.dumps(result,indent=2))
     print(json.dumps(result['external']))
